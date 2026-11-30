@@ -18,7 +18,7 @@ Build what the approved PRD says, nothing more: apply the lean ladder (`fsdevops
 ## New feature or module
 0. Check `packages/ui` (and its Widgetbook catalog) before building any widget.
 1. Detect (`fsdevops-plan`): existing state and routing libraries win, even if they differ from the defaults below. Never introduce a second state or routing library.
-2. Add a module package or feature folder, register it, add routes and tests, and a feature file plus index row in `docs/features/` (`fsdevops/references/coding-standards.md`). Every code change adds an `[Unreleased]` line and updates its feature file in the same change. No feature is done until it is complete, tested on a real target and its feature file (including Tests) is updated.
+2. Add a module package or feature folder, register it, add routes and tests, and a feature file plus index row in `docs/features/` (`fsdevops/references/coding-standards.md`). Every code change adds an `[Unreleased]` line and updates its feature file in the same change. A feature is not done until it is complete, tested on a real target and its feature file (with Tests) is current.
 3. Builder-owned paths: follow `fsdevops/references/ownership.md`.
 4. Format every Dart file you created or changed (required step, recipe `fsdevops-qa/references/format_dart.md`).
 
