@@ -20,7 +20,7 @@ Source of truth: Effective Dart and the Dart linter (`official-docs.md`). These 
 - Errors: typed results or exceptions caught at the boundary (repository); never swallow; log through one logger.
 
 ## Documentation standard (single source; other skills link here)
-Every project this plugin builds has these files from the first scaffold and keeps them current. A change that touches code updates the matching docs in the same change, never later. The docs gate recipe (`fsdevops-qa/references/docs_gate.md`) enforces it.
+Every project this plugin builds has these files from the first scaffold and keeps them current. A change that touches code updates the matching docs in the same change, never later. No feature is done until it is complete, tested on a real target and its feature file (including Tests) is updated. The docs gate recipe (`fsdevops-qa/references/docs_gate.md`) enforces it.
 
 - **`README.md` + `docs/`**: short. `README.md` = what it is, quick start, link to `docs/`. `docs/setup.md` (install, run, test), `docs/architecture.md` (packages, modules, state, routing, data flow), `docs/ops.md` (build, release, config, troubleshooting). `///` doc comments on public APIs only (why, not what). Package READMEs: purpose, public API, how to test.
 - **`CHANGELOG.md`**: Keep a Changelog 1.1.0 + Semantic Versioning 2.0.0. Starts at `0.0.1`. Top section `## [Unreleased]`; released sections `## [X.Y.Z] - YYYY-MM-DD`; categories only `### Added`, `### Changed`, `### Deprecated`, `### Removed`, `### Fixed`, `### Security`. One line per user-visible change, written for users. Pre-1.0 (`0.y.z`) = beta. `1.0.0` only when the owner says so.
@@ -47,11 +47,15 @@ Flow, components and files, data, APIs, config.
 ## UI
 Text description, no screenshots needed: layout, controls, states.
 
+## Tests
+What was tested and how: custom scenarios run on a real target, plus automated tests by name; date and version. Required, never empty.
+
 ## Limits & known issues
 
 ## History
 - X.Y.Z: one-line change
 ```
+- Headings in plain words: Context = why, Behaviour = what, How it works = how, Tests = proof it works.
 - **When code changes** (anything under `lib/` or `src/`): add a line under `## [Unreleased]`; update the feature file of every touched feature (body, `Updated`, a History line) and the index row if Status or Since changed; add file + index row for a new feature. Shared code (core, ui, theme, root files) needs the changelog line only. Pure refactors skip the feature-file update: a new `### Changed` line or a line containing `docs: none` under `[Unreleased]` waives it (the changelog line is still required).
 - **Release** (`fsdevops-release`): `[Unreleased]` becomes `## [X.Y.Z] - date`, a fresh empty `[Unreleased]` stays on top, `pubspec.yaml` version matches.
 - **Evidence for AI+ contract adoption** (no `contract.yaml` here yet): `changelog_unreleased_updated`, `feature_docs_updated`, `feature_index_current`, `docs_gate_exit_code` = the rows and overall result of the docs gate recipe.

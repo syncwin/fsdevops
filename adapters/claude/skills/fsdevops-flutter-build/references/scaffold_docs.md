@@ -77,6 +77,9 @@ FILL IN: flow, components and files, data, APIs, config. Code: `packages/{pkg}/`
 ## UI
 FILL IN: text description of layout, controls and states (no screenshots needed).
 
+## Tests
+FILL IN: custom scenarios run on a real target and automated tests by name, with date and version.
+
 ## Limits & known issues
 None yet.
 

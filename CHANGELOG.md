@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.6.4] - 2026-11-30
+
+### Changed
+- Feature file template gains a required `## Tests` section after `## UI` (custom scenarios on a real target plus automated tests by name, with date and version) and a heading-to-plain-words line. The docs gate fails when `## Tests` is missing or empty; the scaffold writes it. New rule line in the docs standard and the build and maintain skills: no feature is done until it is complete, tested on a real target and its feature file is updated.
+
 ## [0.6.3] - 2026-11-22
 
 ### Added

@@ -23,6 +23,6 @@ description: Use when the user asks directly for safe-change or upgrade question
 Flutter/Dart SDK, packages, Riverpod 2→3, go_router majors, Gradle/AGP, Windows runner changes.
 
 ## After
-Docs in the same change (`fsdevops/references/coding-standards.md`): `[Unreleased]` line, touched feature files, index. Gate, scenarios from the parity list, reviewer. Report lines added versus removed.
+Docs in the same change (`fsdevops/references/coding-standards.md`): `[Unreleased]` line, touched feature files, index. No feature is done until it is complete, tested on a real target and its feature file (including Tests) is updated. Gate, scenarios from the parity list, reviewer. Report lines added versus removed.
 
 Finish with a scratchpad: baseline, changes, parity results, follow-ups.
