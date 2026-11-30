@@ -6,7 +6,7 @@ Standard: `fsdevops/references/coding-standards.md` ("Documentation standard"). 
 1. **Files exist:** `README.md`, `docs/setup.md`, `docs/architecture.md`, `docs/ops.md`. Missing = FAIL.
 2. **CHANGELOG.md format (Keep a Changelog 1.1.0):** FAIL when the file is missing, has no `## [Unreleased]` heading, has a version heading that is not exactly `## [X.Y.Z] - YYYY-MM-DD` (SemVer, optional `-pre`/`+build`, optional ` [YANKED]` suffix), or a `### ` heading outside Added, Changed, Deprecated, Removed, Fixed, Security.
 3. **`docs/features/README.md` index current:** the table header must be `| Feature | Status | Since | File |`. Every `docs/features/*.md` (except README.md) must have a row, and every row must name an existing file. The index must be ASCII only.
-4. **Each `docs/features/*.md` valid:** ASCII only; a line `**Status:** <planned|beta|stable|deprecated> | **Since:** X.Y.Z | **Updated:** X.Y.Z`; sections `## Context`, `## Behaviour`, `## How it works`, `## UI`, `## Limits & known issues`, `## History`; Status and Since equal the index row; the Updated version appears under History; no `FILL IN:` left on a feature that is not `planned`.
+4. **Each `docs/features/*.md` valid:** ASCII only; a line `**Status:** <planned|beta|stable|deprecated> | **Since:** X.Y.Z | **Updated:** X.Y.Z`; sections `## Context`, `## Behaviour`, `## How it works`, `## UI`, `## Tests`, `## Limits & known issues`, `## History`; Status and Since equal the index row; `## Tests` has body text (empty = FAIL); the Updated version appears under History; no `FILL IN:` left on a feature that is not `planned`.
 
 ## Diff checks (skip with "static only": report NOT RUN "--static")
 1. Not a git repo: NOT RUN ("not a git repository").

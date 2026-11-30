@@ -17,7 +17,7 @@ from pathlib import Path
 
 CATEGORIES = {"Added", "Changed", "Deprecated", "Removed", "Fixed", "Security"}
 STATUSES = {"planned", "beta", "stable", "deprecated"}
-SECTIONS = ["Context", "Behaviour", "How it works", "UI", "Limits & known issues", "History"]
+SECTIONS = ["Context", "Behaviour", "How it works", "UI", "Tests", "Limits & known issues", "History"]
 GENERIC = {"core", "shared", "common", "utils", "util", "l10n", "generated", "data", "domain", "presentation",
            "ui", "widgets", "theme", "models", "services", "helpers", "lib", "assets", "admin", "public"}
 SEMVER = r"\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?"
@@ -149,6 +149,9 @@ def static_checks(root, add):
         for s in SECTIONS:
             if not re.search(r"^## " + re.escape(s) + r"\s*$", t, re.M):
                 problems.append(f"{p.name}: missing '## {s}'")
+        tm = re.search(r"^## Tests[ \t]*\n(.*?)(?=^## |\Z)", t, re.M | re.S)
+        if tm and not tm.group(1).strip():
+            problems.append(f"{p.name}: '## Tests' is empty")
         if m:
             if p.name in rows and rows[p.name] != (m.group(1), m.group(2)):
                 problems.append(f"{p.name}: index says {'/'.join(rows[p.name])}, file says {m.group(1)}/{m.group(2)}")
