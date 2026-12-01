@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.7.1] - 2026-12-01
+
+### Fixed
+- `fsdevops-code-review` agent: removed the unsupported `skills` frontmatter key (directory gate D020); the body already loads `fsdevops-review`.
+
 ## [0.7.0] - 2026-12-01
 
 ### Added
