@@ -15,7 +15,7 @@ description: Use when the user asks directly for safe-change or upgrade question
 - Apply the lean ladder (`fsdevops/references/lean-coding.md`): list touch points first, fix root causes once in shared code, note shortcuts.
 - Smallest diff that meets the brief; match the surrounding code's style and libraries.
 - A failing test first for bugs, then the fix.
-- No drive-by refactors; list them as follow-ups.
+- No drive-by refactors; list them as follow-ups. Never alter an approved, owner-tested feature or existing code the request does not name (owner rule 2026-12-01).
 - After each batch of edits, format the Dart files you changed (required step, recipe `fsdevops-qa/references/format_dart.md`).
 - Keep public APIs; when one must change, deprecate (`@Deprecated('Use X; removed in N')`) before removing.
 
@@ -23,6 +23,6 @@ description: Use when the user asks directly for safe-change or upgrade question
 Flutter/Dart SDK, packages, Riverpod 2→3, go_router majors, Gradle/AGP, Windows runner changes.
 
 ## After
-Docs in the same change (`fsdevops/references/coding-standards.md`): `[Unreleased]` line, touched feature files, index. Not done until complete, tested on a real target, and the feature file (including Tests) is updated. Gate, scenarios from the parity list, reviewer. Report lines added versus removed.
+Docs in the same change (`fsdevops/references/coding-standards.md`): `[Unreleased]` line, touched feature files, index. Not done until complete, tested on a real target, and the feature file (including Tests) is updated. Gate, scenarios from the parity list (regression check: approved behaviours still work before release), reviewer. Report lines added versus removed.
 
 Finish with a scratchpad: baseline, changes, parity results, follow-ups.

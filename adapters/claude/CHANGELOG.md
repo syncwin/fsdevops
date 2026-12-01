@@ -5,6 +5,9 @@
 ### Fixed
 - `fsdevops-code-review` agent: removed the unsupported `skills` frontmatter key (directory gate D020); the body already loads `fsdevops-review`.
 
+### Changed
+- `fsdevops-maintain`: owner rule folded into existing lines (never alter approved or unnamed code; regression check of approved behaviours before release).
+
 ## [0.7.0] - 2026-12-01
 
 ### Added
