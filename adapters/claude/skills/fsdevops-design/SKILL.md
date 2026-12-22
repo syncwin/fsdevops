@@ -20,7 +20,7 @@ Applies `fsdevops/references/accessibility.md`, `i18n.md` and `fsdevops-flutter-
 
 ## Designer workflow (brief to code)
 Work like the designer on the team: the brief decides, taste does not.
-1. Read the UI block of the brief (audience, devices and input, decisions per screen, data read, the one write, states list, theme source, a11y target). A line that cannot be filled: ask, do not guess.
+1. Read the UI block of the brief (audience, devices and input, decisions per screen, data read, the one write, states list, theme source, a11y target). A line that cannot be filled: ask, do not guess. Design from the chosen mockup option; none asked yet for new or changed UI: `fsdevops-plan`, Mockups.
 2. Reuse ladder: follow `references/design-system.md`, "Reuse before building": search first, reuse as is, then adapt (a parameter, a token), then build new. A new widget names the gap it fills.
 3. Ease of use first (labels, icons and help text: `references/design-system.md`, Copy). One primary action per screen; the next step is obvious; recognition over recall.
 4. Order: design system, then direction, then build, then critique and polish, then audit, then screenshots. Read or create `DESIGN.md` at the app root (`references/design-system.md`); with no direction yet, write the plan in `references/design-direction.md` (4 to 6 colour roles, typefaces with roles, a layout idea, defaults rejected) and copy the product's lines from `references/anti-patterns.md` into its "Avoid" section.

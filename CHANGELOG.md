@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.8.1] - 2026-12-23
+
+### Changed
+- `fsdevops-plan`: asks about mockup options before UI work; design builds from the chosen option and the critic compares with it.
+- Evidence block and templates: new `Mockups` line (briefs carry eight lines, reports ten).
+
 ## [0.8.0] - 2026-12-22
 
 ### Added

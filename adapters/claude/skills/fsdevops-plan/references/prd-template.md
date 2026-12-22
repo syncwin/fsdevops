@@ -15,6 +15,7 @@ Rules: `fsdevops/references/factory-workflow.md`, Evidence block.
 | Reused parts | |
 | Foundations | |
 | Docs | |
+| Mockups | |
 
 ## Scope
 | In | Out (and when it may come) |
