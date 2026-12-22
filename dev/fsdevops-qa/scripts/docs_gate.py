@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Documentation gate for Flutter and Dart projects. Standard library only.
+"""Documentation gate for Flutter, Dart and React + TypeScript projects. Standard library only.
 
 Usage: python docs_gate.py <dir> [--base REF] [--static]
 Checks the documentation standard (fsdevops/references/coding-standards.md, "Documentation standard"):
@@ -20,28 +20,38 @@ STATUSES = {"planned", "beta", "stable", "deprecated"}
 SECTIONS = ["Context", "Behaviour", "How it works", "UI", "Tests", "Limits & known issues", "History"]
 GENERIC = {"core", "shared", "common", "utils", "util", "l10n", "generated", "data", "domain", "presentation",
            "ui", "widgets", "theme", "models", "services", "helpers", "lib", "assets", "admin", "public"}
+WEB_EXT = (".ts", ".tsx", ".js", ".jsx", ".css")
+WEB_SKIP = {"docs", "node_modules", "dist", "test", "tests", "__tests__", "e2e", "generated", "__generated__"}
+WEB_GENERIC = {"components", "hooks", "lib", "styles", "tokens", "api", "routes", "pages"}  # web files only
 SEMVER = r"\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?"
 
 
 # --- profile: what counts as code and how a path maps to a feature slug ---
 def is_code(p):
-    """Dart under a lib/ or src/ folder, not tests, not generated."""
+    """Dart under lib/ or src/, or web code under src/; not tests, not generated."""
     parts = p.split("/")
+    if p.endswith(WEB_EXT):
+        return "src" in parts[:-1] and not WEB_SKIP.intersection(parts[:-1]) \
+            and not re.search(r"(\.(test|spec|gen|generated)\.[^.]+|\.d\.ts)$", parts[-1])
     if not p.endswith(".dart") or p.endswith((".g.dart", ".freezed.dart", ".gr.dart")):
         return False
     return any(x in ("lib", "src") for x in parts[:-1]) and "test" not in parts and "docs" not in parts
 
 
 def feature_slug(p):
-    """First folder after lib/ (and src/ or features/): lib/src/<feature>/x.dart -> <feature>."""
+    """First folder after lib/ or src/ (skipping src/ and features/): lib/src/<feature>/x.dart -> <feature>.
+    Web files count from the first src/, so src/lib/ stays a generic folder."""
     parts = p.split("/")
     idx = [i for i, x in enumerate(parts[:-1]) if x in ("lib", "src")]
     if not idx:
         return None
-    rest = parts[idx[-1] + 1:]
+    web = p.endswith(WEB_EXT)
+    rest = parts[(parts.index("src") if web else idx[-1]) + 1:]
     while len(rest) > 1 and rest[0] in ("src", "features"):
         rest = rest[1:]
-    return rest[0].lower().replace("_", "-") if len(rest) >= 2 else None
+    if len(rest) < 2 or (web and rest[0].lower() in WEB_GENERIC):
+        return None
+    return rest[0].lower().replace("_", "-")
 # --- end profile ---
 
 
@@ -219,7 +229,7 @@ def diff_checks(root, add, want_base):
     slugs = {}
     for f in code:
         s = feature_slug(f)
-        if s is None:
+        if s is None and not (f.endswith(WEB_EXT) and WEB_GENERIC.intersection(f.split("/")[:-1])):
             m = re.match(r"(?:.*/)?packages/([^/]+)/", f)
             s = package_slug(m.group(1), known) if m else None
         if s and s not in GENERIC:
