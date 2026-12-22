@@ -7,12 +7,12 @@ description: Use when the user asks any security, privacy or dependency-licence 
 
 ## Rules (every build)
 1. **No secrets in the client or the repo.** Anything shipped in an app can be extracted. API keys that must stay secret live on the server; public config uses `--dart-define-from-file` with a git-ignored file and a committed `*.example`.
-2. **Tokens** in `flutter_secure_storage` (Windows Credential Manager, Android Keystore, iOS Keychain). Web has no true secure storage: short-lived tokens, refresh via HTTP-only cookies when the backend allows.
+2. **Tokens** in `flutter_secure_storage` (Windows Credential Manager, Android Keystore, iOS Keychain). Web has no true secure storage: short-lived tokens, refresh via HTTP-only cookies when the backend allows. Owner-only actions require an app-only token; a single-use token is checked and consumed in one atomic step.
 3. **Personal data:** collect the minimum; encrypt local databases holding personal data (SQLCipher for drift) when the PRD says so; clear on sign-out.
 4. **Input:** validate at the UI for UX and again at the boundary; never build SQL by string concatenation (drift queries are parameterised).
-5. **Network:** HTTPS only; certificate pinning only for your own API and only with a rotation plan.
+5. **Network:** HTTPS only; certificate pinning only for your own API and only with a rotation plan. An action that can be retried carries an idempotency key.
 6. **Deep links:** validate parameters; never act (delete, pay, send) from a link without a confirm screen.
-7. **Logs:** no tokens, passwords or personal data; release builds log errors only.
+7. **Logs:** no tokens, passwords or personal data; release builds log errors only. The secret filter runs on every capture path (logs, crash reports, analytics, exports).
 8. **Permissions:** request at the moment of use with a reason; declare only what is used.
 
 ## Secure by default (every project; this is the single source, other skills link here)

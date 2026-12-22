@@ -8,6 +8,7 @@ Source of truth: Effective Dart and the Dart linter (`official-docs.md`). These 
 - `flutter analyze --fatal-infos` must be clean.
 
 ## Naming
+- Match the project's existing naming patterns before proposing a name.
 - Files `snake_case.dart`; types `UpperCamelCase`; members `lowerCamelCase`; constants `lowerCamelCase`.
 - Packages in a workspace: `<app>_core`, `<app>_ui`, `<app>_<module>`; ask the owner for the app prefix in the architect question round (no built-in default).
 - Providers end in `Provider`; repositories in `Repository`; widgets are nouns, not `Widget`-suffixed.
@@ -23,7 +24,8 @@ Source of truth: Effective Dart and the Dart linter (`official-docs.md`). These 
 Every project this plugin builds has these files from the first scaffold and keeps them current. A change that touches code updates the matching docs in the same change, never later. No feature is done until it is complete, tested on a real target and its feature file (including Tests) is updated. The docs gate recipe (`fsdevops-qa/references/docs_gate.md`) enforces it.
 
 - **`README.md` + `docs/`**: short. `README.md` = what it is, quick start, link to `docs/`. `docs/setup.md` (install, run, test), `docs/architecture.md` (packages, modules, state, routing, data flow), `docs/ops.md` (build, release, config, troubleshooting). `///` doc comments on public APIs only (why, not what). Package READMEs: purpose, public API, how to test.
-- **`CHANGELOG.md`**: Keep a Changelog 1.1.0 + Semantic Versioning 2.0.0. Starts at `0.0.1`. Top section `## [Unreleased]`; released sections `## [X.Y.Z] - YYYY-MM-DD`; categories only `### Added`, `### Changed`, `### Deprecated`, `### Removed`, `### Fixed`, `### Security`. One line per user-visible change, written for users. Pre-1.0 (`0.y.z`) = beta. `1.0.0` only when the owner says so.
+- **`CHANGELOG.md`**: Keep a Changelog 1.1.0 + Semantic Versioning 2.0.0. Starts at `0.0.1`. Top section `## [Unreleased]`; released sections `## [X.Y.Z] - YYYY-MM-DD`; categories only `### Added`, `### Changed`, `### Deprecated`, `### Removed`, `### Fixed`, `### Security`. One line per user-visible change, written for users. Patch for fixes, minor for features. Pre-1.0 (`0.y.z`) = beta. `1.0.0` only when the owner says so.
+- **`AGENTS.md`**: updated in the same change as the rules, commands or structure it describes. One created for a project includes model routing: the strongest model plans and reviews, cheaper models execute.
 - **`docs/features/`**: one file per feature, `docs/features/<feature-slug>.md` (slug = lowercase, hyphens; the folder under `lib/src/` or `lib/features/`, or the module package name), plus `docs/features/README.md`, an index table:
 
   `| Feature | Status | Since | File |` (one row per feature; Status and Since equal the feature file's)

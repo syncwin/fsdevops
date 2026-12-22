@@ -3,6 +3,19 @@
 ## Goal
 One paragraph: who uses it, what job it does, what "done" looks like.
 
+## Evidence
+Rules: `fsdevops/references/factory-workflow.md`, Evidence block.
+
+| Line | Evidence |
+|---|---|
+| Half-built items | |
+| Already built? | |
+| Related feedback | |
+| Decided and open | |
+| Reused parts | |
+| Foundations | |
+| Docs | |
+
 ## Scope
 | In | Out (and when it may come) |
 |---|---|
@@ -15,6 +28,9 @@ One paragraph: who uses it, what job it does, what "done" looks like.
 - State: Riverpod 3. Routing: go_router. Models: freezed + json_serializable (or plain classes if under three models). Local data: drift (only if offline is in scope).
 - Module registry: yes/no; modules and their on/off source.
 - Ownership: builder-owned paths, generated paths.
+
+## Build order
+Foundations first, each finished and tested before what depends on it.
 
 ## Screens and flows
 | Screen | Purpose | Data | Actions |
@@ -38,3 +54,9 @@ UI / API / security / performance / devops / release.
 - [ ] Reviewer: no Critical or Important findings
 
 ## Open questions
+
+## Updates log
+Add decisions here; never replace or rewrite the PRD unless the user asks.
+
+| Date | Decision | Reason | Source |
+|---|---|---|---|

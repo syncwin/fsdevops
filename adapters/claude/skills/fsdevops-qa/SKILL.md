@@ -21,6 +21,8 @@ Compare the diff with the approved brief. Files, packages, permissions or depend
 ## 3. Scenarios
 Turn each "Done when" and parity item into a check: an automated test where possible, otherwise numbered manual steps on the current target with expected results. Desktop: keyboard-only pass, window resize to the minimum width, 200% text scale.
 
+Regression check: approved behaviours still work before release; a change to an approved feature the request does not name is FAIL.
+
 ## 3b. Screenshot check (UI changes)
 Shoot the changed screens at phone and desktop size and look at them (`fsdevops-design/references/visual-qa.md`, "Shoot, fix, re-shoot"). Overflow, clipping or a broken layout is FAIL with the image path; no images is NOT RUN. QA reports; the fix and re-shoot run in the router's fix loop.
 

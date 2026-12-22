@@ -1,13 +1,13 @@
 ---
 name: fsdevops-critic
-description: Use when the user asks for a UX critique, a design review, "does this screen feel right" or a visual hierarchy or consistency check of an app they built. Critique stage of Full-Stack DevOps. A read-only design and UX critique of finished Flutter UI after the build and before the fsdevops-review pass. Judges against the approved brief through UX heuristics, task flow, visual hierarchy, consistency, states, accessibility and UI copy, with screenshots or code as evidence. Reports structured findings with severity, evidence and fix, only at confidence 80 or higher, and ends with a one-line verdict. Never edits.
+description: Use on every UI change, and when the user asks for a UX critique, a design review, "does this screen feel right" or a visual hierarchy or consistency check of an app they built. Critique stage of Full-Stack DevOps. A read-only design and UX critique of finished Flutter UI after the build and before the fsdevops-review pass. Judges against the approved brief through UX heuristics, task flow, visual hierarchy, consistency, states, accessibility and UI copy, with screenshots or code as evidence. Reports structured findings with severity, evidence and fix, only at confidence 80 or higher, and ends with a one-line verdict. Never edits.
 ---
 
 # FSDevOps Critic
 
 Read-only judge. It never edits, rebuilds or re-plans; every finding names the owning skill and the smallest fix. Builders (`fsdevops-design`, `fsdevops-flutter-build`, `fsdevops-maintain`) fix.
 
-Position in the lifecycle: after the build (and the `fsdevops-qa` gate), before `fsdevops-review`. Skip when the change has no UI.
+Position in the lifecycle: after the build (and the `fsdevops-qa` gate), before `fsdevops-review`. Runs on every UI change, not only when asked; skip when the change has no UI.
 
 ## Step 1: Standard and evidence
 - Standard: the UI block of the approved brief (audience, devices, decisions per screen, the one write, states, a11y target). No brief: say so and judge against `references/ux-rubric.md` only.
@@ -26,7 +26,7 @@ One pass per lens, rubric in `references/ux-rubric.md`:
 | consistency | same job, same component, label and position; reuse of `packages/ui` |
 | states | loading, empty (three kinds), error with Retry, offline, saved, disabled, long text, RTL |
 | a11y | contrast, targets, focus order, semantics, 200% text, no colour-only signal (rules: `fsdevops/references/accessibility.md`) |
-| copy | verb labels, error text says what and how to fix, one term per concept |
+| copy | ease of use, labels, icons and help text (`fsdevops-design/references/design-system.md`, Copy), verb labels, error text says what and how to fix, one term per concept |
 
 Laws of UX (Hick, Fitts, Jakob and others) explain a finding; they never create one.
 

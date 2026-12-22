@@ -5,28 +5,33 @@ description: Use when the user asks directly for "plan this app", "write a PRD" 
 
 # FSDevOps Architect
 
-## 1. Triage (once)
+## 1. Already built?
+Before planning anything, search the code, merged PRs, branches and the queue and backlog files (compare them with the code; they can be stale). Report what exists, what is half-built and where you looked. Finish a half-built item before new work.
+
+## 2. Triage (once)
+Read the project's `AGENTS.md`, PRD and architecture doc.
 Follow the recipe `references/detect_project.md` on `<dir>` (Read, Glob, Grep). It reports the stack, workspace packages, Flutter/Dart constraints, targets present (`windows/`, `android/`, `ios/`, `web/`, `macos/`, `linux/`), state, routing, model and database libraries, codegen use, lints, tests count, an ownership file, and a `.nowa/` folder (visual builder in use).
 
-## 2. One question round
-Ask only what the user alone knows, at most five questions, with your default filled in:
+## 3. Questions
+List what is already decided, each with its source. Ask everything still open that the user alone knows, in question boxes, with your default filled in; never assume. Usually up to five; a large feature may need more, in rounds. Typical:
 - App name and a short code prefix for packages (propose candidates from the name).
 - Targets and order (default: Windows desktop first, then Android, iOS, web).
 - Backend: existing API/OpenAPI spec, or none yet (mock repositories).
 - Is a visual builder editing part of the UI? Which package?
 - Anything they must use or must avoid (packages, licences).
 
-## 3. Research
+## 4. Research
 Apply the router's Official first rule and cite the source for each choice. Link the official pages the plan depends on (`fsdevops/references/official-docs.md`); re-fetch any page whose rule decides the design. Mark anything not verified.
 
-## 4. Write the brief
+## 5. Write the brief
 - Before planning, read the touched code and list every touch point (callers, tests, fixtures, config, exports, docs, generated files) per the lean ladder (`fsdevops/references/lean-coding.md`); the brief's file list is that list. Plan the first ladder rung that works and name what you skipped.
 - New app or feature: `references/prd-template.md`.
 - Update, DevOps, release: `references/change-brief-template.md`.
+- Fill the evidence rows and put foundations first in the build order.
 - Name the domains it touches so the router loads only those role skills.
 - New app with a builder: include `.claude/ownership.md` in the file list.
 
-## 5. Approval gate
+## 6. Approval gate
 Show the brief, ask for one yes. The yes covers building and checking in the working folder only; publishing, pushing or signing with real keys needs its own yes.
 
 Agent-built change: write the issue with acceptance criteria and name the tests first (`${CLAUDE_PLUGIN_ROOT}/skills/fsdevops/references/factory-workflow.md`).

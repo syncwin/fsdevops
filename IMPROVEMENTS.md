@@ -9,7 +9,6 @@ Format: date · idea · source
 - 2026-11-04 · Add ponytail's "need it? reuse? platform? dependency? one line? minimal" ladder to `references/lean-coding.md`; lite/full/ultra strictness setting; SessionStart hook that injects lean rules + model routing · github.com/DietrichGebert/ponytail (MIT)
 - 2026-11-04 · Deterministic review: file list from git diff, bundle related files, one narrow check per lens, model only for judgement · Better Stack Short on "Open Code Review"
 - 2026-11-04 · Use Anthropic security-guidance, pr-review-toolkit, code-simplifier, code-review and OWASP code-security-skills when installed (optional, fallback to own skills); trigger deep OWASP audit only for auth, payments, secrets, user input, new deps. Names/features unverified · personal notes
-- 2026-11-04 · AGENTS.md model routing (Opus plans, Haiku/Sonnet execute) as a shipped default · all plugins (Claude plugins note)
 - 2026-11-06 · Warm worktrees: copy git-ignored build caches (node_modules, .dart_tool, build) into new agent worktrees with copy-on-write clones (Worktrunk `wt step copy-ignored`). Windows needs a Dev Drive (ReFS block cloning). Test on lifeos-app first; then add a warm-worktree step · YouTube Short e03gppjLojw
 
 ## Accepted
@@ -21,3 +20,6 @@ Format: date · idea · source
 
 - 2026-11-21: port the 0.7.0 design upgrade (direction, DESIGN.md, baseline, focused passes) to fswpdevops-design and fswpdevops-critic. Source: fsdevops 0.7.0 work.
 - 2026-11-21: a golden-test recipe for the phone and desktop screenshot sizes in visual-qa.md. Source: fsdevops 0.7.0 work.
+- 2026-12-22: enforcement rules (evidence block, already-built check, question rounds, reuse inventory, review and QA checks, security rules, progress %) · done in 0.8.0 · owner
+- 2026-11-04: AGENTS.md model routing as a shipped default (fsdevops part) · done in 0.8.0
+- 2026-11-04: deterministic review, partly: file list from git diff and one narrow lens per pass · done in 0.8.0
