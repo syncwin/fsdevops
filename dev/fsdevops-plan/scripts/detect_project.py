@@ -4,6 +4,7 @@
 Usage: python detect_project.py <dir> [--json]
 """
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -19,6 +20,17 @@ LIBS = {
     "lints": ["flutter_lints", "very_good_analysis", "lints"],
 }
 TARGETS = ["windows", "android", "ios", "web", "macos", "linux"]
+WEB_SKIP = SKIP | {"dist"}
+WEB_LIBS = {
+    "routing": ["react-router", "react-router-dom", "@tanstack/react-router", "wouter"],
+    "state": ["zustand", "redux", "@reduxjs/toolkit", "jotai", "mobx", "recoil"],
+    "data": ["@tanstack/react-query", "swr", "@apollo/client"],
+    "tests": ["vitest", "jest", "@testing-library/react", "@playwright/test", "playwright", "cypress",
+              "axe-core", "@axe-core/playwright"],
+}
+LOCKFILES = {"bun.lock": "bun", "bun.lockb": "bun", "pnpm-lock.yaml": "pnpm", "yarn.lock": "yarn",
+             "package-lock.json": "npm", "npm-shrinkwrap.json": "npm"}
+OTHER_BUNDLERS = {"webpack", "parcel", "rollup", "esbuild", "@rspack/core", "@rsbuild/core", "react-scripts"}
 
 
 def pubspecs(root):
@@ -31,12 +43,79 @@ def deps(text):
     return set(re.findall(r"^\s{2}([a-z_][a-z0-9_]*):", text, re.M))
 
 
-def main():
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    root = Path(args[0] if args else ".").resolve()
-    if not root.is_dir():
-        print(f"Not a folder: {root}")
-        return 2
+def package_json(path):
+    try:
+        data = json.loads(path.read_text(encoding="utf-8-sig"))
+    except (OSError, ValueError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def package_deps(data):
+    found = set()
+    for key in ("dependencies", "devDependencies", "peerDependencies"):
+        if isinstance(data.get(key), dict):
+            found |= set(data[key])
+    return found
+
+
+def package_manager(root):
+    for name, pm in LOCKFILES.items():
+        if (root / name).is_file():
+            return pm
+    pm = str(package_json(root / "package.json").get("packageManager", "")).split("@")[0]
+    return pm if pm in ("bun", "pnpm", "yarn", "npm") else None
+
+
+def web_files(root):
+    """Files outside dependency and build folders (not even walked: node_modules is large)."""
+    for folder, dirs, names in os.walk(root):
+        dirs[:] = sorted(set(dirs) - WEB_SKIP)
+        yield from (Path(folder, n) for n in names)
+
+
+def detect_web(root):
+    """(stack, extra facts) from every package.json, or (None, {}) when there is none."""
+    found = list(web_files(root))
+    packs = [(p, package_json(p)) for p in sorted(found) if p.name == "package.json"]
+    if not packs:
+        return None, {}
+    every = [package_deps(d) for _, d in packs]
+    web = [d for d in every if "react" in d and not d & {"next", "react-native", "expo"}]
+    all_deps = set().union(*every)
+    unsupported = [n for n, keys in (("next (plan only)", {"next"}), ("react-native", {"react-native", "expo"}))
+                   if all_deps & keys]
+    if not web:
+        if "next" in all_deps:
+            return "next (not supported: plan only)", {}
+        if all_deps & {"react-native", "expo"}:
+            return "react-native (not supported)", {}
+        return "node (not supported yet)", {}
+    pm = package_manager(root)
+    scripts = [str(v) for _, d in packs if isinstance(d.get("scripts"), dict) for v in d["scripts"].values()]
+    if "vite" in all_deps:
+        bundler = "vite"
+    elif all_deps & OTHER_BUNDLERS:
+        bundler = "other"
+    else:
+        bundler = "bun" if pm == "bun" or any(re.search(r"\bbun\b", s) for s in scripts) else "other"
+    styling = [n for n, dep in (("tailwind", "tailwindcss"), ("mui", "@mui/material")) if dep in all_deps]
+    if not styling or any(p.suffix == ".css" for p in found):
+        styling.append("css")
+    libs = {k: sorted(all_deps.intersection(v)) for k, v in WEB_LIBS.items()}
+    if any(re.search(r"\bbun test\b", s) for s in scripts):
+        libs["tests"].append("bun test")
+    typescript = "typescript" in all_deps or any((p.parent / "tsconfig.json").is_file() for p, _ in packs)
+    tests = sum(1 for p in found if re.search(r"\.(test|spec)\.[jt]sx?$", p.name))
+    facts = {"package_manager": pm, "bundler": bundler, "styling": styling, "typescript": typescript,
+             "libraries": libs, "tests": tests,
+             "packages": [{"path": p.parent.relative_to(root).as_posix(), "name": d.get("name")} for p, d in packs]}
+    if unsupported:
+        facts["unsupported"] = unsupported
+    return "react", facts
+
+
+def detect(root):
     out = {"root": str(root), "stack": None, "packages": [], "libraries": {}, "targets": {},
            "workspace": False, "builder": None, "ownership_file": False, "tests": 0}
     files = list(pubspecs(root))
@@ -58,8 +137,13 @@ def main():
                     out["targets"].setdefault(t, []).append(str(p.parent.relative_to(root)) or ".")
         out["stack"] = "flutter" if any(x["flutter"] for x in out["packages"]) else "dart"
         out["libraries"] = {k: sorted(all_deps.intersection(v)) for k, v in LIBS.items()}
-    elif (root / "package.json").exists():
-        out["stack"] = "node (not supported yet)"
+    web_stack, facts = detect_web(root)
+    # Flutter wins; a Dart package stays Dart unless the folder is a React app.
+    if web_stack and out["stack"] != "flutter" and (web_stack == "react" or not files):
+        out["stack"] = web_stack
+        out.update(facts)
+    elif files:
+        pass
     elif any(root.iterdir()):
         out["stack"] = "unknown"
     else:
@@ -67,7 +151,18 @@ def main():
     if any(root.rglob(".nowa")):
         out["builder"] = "nowa (visual builder: follow ownership rules)"
     out["ownership_file"] = (root / ".claude" / "ownership.md").exists()
-    out["tests"] = sum(1 for p in root.rglob("*_test.dart") if not SKIP.intersection(p.parts))
+    if out["stack"] != "react":
+        out["tests"] = sum(1 for p in root.rglob("*_test.dart") if not SKIP.intersection(p.parts))
+    return out
+
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    root = Path(args[0] if args else ".").resolve()
+    if not root.is_dir():
+        print(f"Not a folder: {root}")
+        return 2
+    out = detect(root)
     if "--json" in sys.argv:
         print(json.dumps(out, indent=2))
     else:

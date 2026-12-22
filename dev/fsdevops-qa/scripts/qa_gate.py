@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Mechanical QA gate for Flutter/Dart projects. Standard library only.
+"""Mechanical QA gate for Flutter/Dart and React projects. Standard library only.
 
 Usage: python qa_gate.py <dir> [--target windows|apk|appbundle|web|ios|none] [--fix]
 Prints a PASS / FAIL / NOT RUN table. Exit code 1 if any step FAILs.
 The "docs" step runs docs_gate.py (documentation standard); it needs a git checkout with a base branch for its diff checks.
+React projects (package.json, no Flutter) run the project's own scripts: format:check, lint, typecheck, test,
+build, size, e2e, a11y. A missing script or tool is NOT RUN. --target only matters as "none" (no build).
 """
 import argparse
 import platform
@@ -12,7 +14,12 @@ import subprocess
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "fsdevops-plan" / "scripts"))
+import detect_project  # noqa: E402
+
 WIN = sys.platform == "win32"
+WEB_STEPS = [("format", "format:check"), ("lint", "lint"), ("types", "typecheck"), ("unit", "test"),
+             ("build", "build"), ("bundle size", "size"), ("e2e", "e2e"), ("axe", "a11y")]
 
 
 def run(cmd, cwd):
@@ -21,7 +28,8 @@ def run(cmd, cwd):
         exe = shutil.which(cmd[0])
         if not exe:
             return 127, [f"{cmd[0]} not found on PATH"]
-        p = subprocess.run([exe, *cmd[1:]], cwd=cwd, capture_output=True, text=True, timeout=1800)
+        p = subprocess.run([exe, *cmd[1:]], cwd=cwd, capture_output=True, text=True, errors="replace",
+                           timeout=1800)
         out = (p.stdout + p.stderr).strip().splitlines()
         return p.returncode, out[-15:]
     except subprocess.TimeoutExpired:
@@ -38,6 +46,41 @@ def docs_step(root):
     return ("docs", "PASS" if code == 0 else "FAIL", " | ".join(bad[:3]) if code else "")
 
 
+def missing_tool(code, out):
+    return code in (127, 9009) or (code != 0 and any("is not recognized as an internal or external command" in l
+                                                     for l in out))
+
+
+def web_gate(root, target, fix):
+    scripts = detect_project.package_json(root / "package.json").get("scripts")
+    scripts = scripts if isinstance(scripts, dict) else {}
+    pm = detect_project.package_manager(root) or "npm"
+    have = shutil.which(pm)
+    results, ver = [], None
+    if have:
+        _, out = run([pm, "--version"], root)
+        ver = f"{pm} {out[0]}" if out else pm
+    if fix:
+        results.append(("fix", "NOT RUN", "--fix is Flutter only; run the project's own fix scripts"))
+    built = False
+    for step, script in WEB_STEPS:
+        if script not in scripts:
+            results.append((step, "NOT RUN", f"no '{script}' script in package.json"))
+        elif not have:
+            results.append((step, "NOT RUN", f"{pm} not on PATH"))
+        elif step == "build" and target == "none":
+            results.append((step, "NOT RUN", "--target none"))
+        elif step == "bundle size" and not built:
+            results.append((step, "NOT RUN", "needs a passing build"))
+        else:
+            code, out = run([pm, "run", script], root)
+            res = "NOT RUN" if missing_tool(code, out) else "PASS" if code == 0 else "FAIL"
+            built = built or (step == "build" and res == "PASS")
+            results.append((step, res, "" if res == "PASS" else " | ".join(out[-5:])))
+    results.append(docs_step(root))
+    return report(results, ver)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("dir")
@@ -45,6 +88,8 @@ def main():
     ap.add_argument("--fix", action="store_true")
     a = ap.parse_args()
     root = Path(a.dir).resolve()
+    if (root / "package.json").exists() and detect_project.detect(root)["stack"] == "react":
+        return web_gate(root, a.target, a.fix)
     if not (root / "pubspec.yaml").exists():
         sys.exit(f"No pubspec.yaml in {root}")
     results = []
