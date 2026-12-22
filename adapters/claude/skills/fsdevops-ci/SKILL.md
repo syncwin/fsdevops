@@ -17,6 +17,11 @@ description: Use when the user asks about setup, "flutter doctor" problems, flav
 - Flavors only when builds really differ (for example a store build with proprietary push and a FOSS build without): Android product flavors + a Dart entry point per flavor (official flavors page).
 
 ## CI (`references/ci.md`)
-GitHub Actions running the same gate.
+GitHub Actions running the same gate. It never replaces local build and release (`fsdevops-release`).
+
+## Cloud resources
+- Use signed-in command-line tools first.
+- Confirm new resource names with the user before creating them.
+- Before deleting a cloud service, check its domains, routes and the apps that use it.
 
 Finish with a scratchpad: toolchain table, config, CI status.

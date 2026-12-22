@@ -74,7 +74,8 @@ Desktop (Windows) first, then Android, then iOS and web, unless the user says ot
 - Every change carries the evidence block, and parallel work follows the split (`references/factory-workflow.md`).
 - Queue every new request first; never drop the current work.
 - The owner confirms permanent names in a question box; ask all questions in a question box.
-- Branch from the latest origin/main.
+- Branch from the latest origin/main and commit finished work to its own branch at once.
+- After merges, list leftover worktrees, branches and orphan files, back them up, and remove them only with a yes.
 - Keep small WIP and bugfix items moving in parallel when files do not overlap; finish one feature before the next, no half-built features.
 - Paid spend, deploys and automations need the owner's yes.
 - Never solve a CAPTCHA.

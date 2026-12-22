@@ -11,6 +11,7 @@
 - Questions are asked until nothing is open, in rounds; a self-review or memory review no longer counts (NOT RUN).
 - Reuse search and component inventory before new widgets; Title Case labels, icons on buttons, help text; critic runs on every UI change.
 - Reviewer reports evidence gaps and duplicates as Important; QA regression check; version and `AGENTS.md` rules in coding standards.
+- Local build and release by default, test builds only against a matching server, cloud resource checks, leftover cleanup with a yes, dependency cost, third-party tool notes in README.
 
 ## [0.7.1] - 2026-12-01
 
