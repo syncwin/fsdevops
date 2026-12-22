@@ -32,7 +32,7 @@ Native elements first (`button`, `a`, `label`, `dialog`); a `div` with a click h
 
 Never mix two: no Tailwind classes in a Material UI app, no `sx` in a Tailwind app.
 
-Unverified: that Material UI builds unchanged under Bun, and how far its theme can read CSS variables (it derives shades from palette values). Prove it with a build and both colour schemes before the first feature; if it fails, stop and tell the user.
+Material UI 9 with `cssVariables` built and rendered under Bun 1.4.3 in our sample app. Unverified: its dark scheme there, and how far its theme can read CSS variables (it derives shades from palette values). Prove it with a build and both colour schemes before the first feature; if it fails, stop and tell the user.
 
 Component libraries that copy source into the project (for example shadcn) need the user's yes and follow the same inventory; no official Bun template is known.
 

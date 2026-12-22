@@ -9,7 +9,8 @@ Used by every TypeScript build skill. Existing project settings win; tighten the
 
 ## Lint and format
 - `eslint.config.js` (flat, `defineConfig`): ESLint recommended, typescript-eslint `recommendedTypeChecked` with `parserOptions.projectService: true`, and `eslint-config-prettier/flat` last. Ignore `dist/`.
-- React adds the react-hooks recommended preset and `jsx-a11y` flat recommended (give it `files` and browser globals). Confirm preset key names in the installed packages' docs.
+- React adds the react-hooks recommended preset and `jsx-a11y` flat recommended (give it `files` and browser globals). Keys that worked in our sample app: `reactHooks.configs.flat.recommended`, `jsxA11y.flatConfigs.recommended`.
+- Check peer ranges before taking the newest major. On 2026-12-23 `eslint-plugin-jsx-a11y` needed ESLint 9 and `typescript-eslint` needed TypeScript below 6.1.
 - Prettier runs on its own, never as a lint rule.
 
 ## Moving from JavaScript, file by file

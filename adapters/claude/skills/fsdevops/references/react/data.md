@@ -29,7 +29,7 @@ Every query screen renders:
 | Empty | success with no rows: say why and what to do |
 | Data | show it; if `fetchStatus` is paused, mark it as possibly old |
 
-With the default `networkMode` `online`, an offline first load is pending and paused, so checking `isPending` alone spins forever. Test it.
+With the default `networkMode` `online`, an offline first load is pending and paused, so checking `isPending` alone spins forever. TanStack Query assumes it is online at start: call `onlineManager.setOnline(navigator.onLine)` once before the first render. Test it.
 
 Mutations: disable the submit control while pending, show the result, invalidate the affected queries. A paused offline mutation must say it is not saved yet.
 

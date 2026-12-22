@@ -3,7 +3,7 @@
 Every behaviour change has a test; a bug gets a failing test first.
 
 ## Unit and component (`bun test`)
-- `bun test` has no DOM by default: preload `@happy-dom/global-registrator` (or set the DOM environment) in `bunfig.toml` `[test]`, as the Bun DOM page describes.
+- `bun test` has no DOM by default: preload `@happy-dom/global-registrator` (or set the DOM environment) in `bunfig.toml` `[test]`, as the Bun DOM page describes. Use two preload files in this order: one only registers the DOM; the next imports Testing Library and calls `cleanup()` after each test, because Testing Library needs a document when it is imported.
 - Testing Library with `user-event`: call `userEvent.setup()` in the test before render; prefer it over `fireEvent`.
 - Query by role and name first, then label, placeholder, text; test id last. `getBy` throws, `queryBy` proves absence, `findBy` waits.
 - Test behaviour, not internals. Cover each async state, including offline with nothing cached.

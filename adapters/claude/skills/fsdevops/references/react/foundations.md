@@ -17,8 +17,8 @@ scripts/                      preview server, size check
 ```
 
 ## Routing
-- Data mode: `createBrowserRouter` plus `RouterProvider`. Framework mode needs Vite, so it is not the default.
-- Split each feature route with the route object's `lazy` property.
+- Data mode: `createBrowserRouter` plus `RouterProvider` (from `react-router/dom` in version 8). Framework mode needs Vite, so it is not the default.
+- Split each feature route with the route object's `lazy` property in function form: `lazy: async () => ({ Component: (await import("./page")).Page })`. The object form changed the shared route array in our sample app, so a second router (tests) answered 404.
 - A root `ErrorBoundary` is required; add one per route where a failure should not replace the whole page. Read the error with `useRouteError`; show plain text and a way back, never a stack trace.
 - A catch-all route shows "not found".
 
@@ -54,7 +54,9 @@ const result = await Bun.build({
 });
 if (!result.success) { console.error(result.logs); process.exit(1); }
 ```
-Empty `dist/` first and copy hosting files (for example `_headers`) into it. Reload a deep link in the preview to prove asset paths. For the dev server, `bunfig.toml` `[serve.static]` holds the same plugin and `env = "PUBLIC_*"`. Whether Data mode lazy routes split cleanly under Bun is unverified by official docs: check `dist/` has more than one chunk.
+Empty `dist/` first and copy hosting files (for example `_headers`) into it. Reload a deep link in the preview to prove asset paths. For the dev server, `bunfig.toml` `[serve.static]` holds the same plugin and `env = "PUBLIC_*"`. Lazy routes split into their own chunks under Bun 1.4.3 in our sample app; still check that `dist/` has more than one chunk. Keep the `NODE_ENV` define: `minify` alone left development code in the bundle.
+
+Tailwind apps also set `[install] peer = false` in `bunfig.toml` and list the peers they need themselves: `bun-plugin-tailwind` has a peer dependency on `bun`, so a default install can put another Bun version in `node_modules` and the scripts then use it.
 
 ## TypeScript, lint, format
 Settings, lint and Prettier rules: `../typescript.md`.
