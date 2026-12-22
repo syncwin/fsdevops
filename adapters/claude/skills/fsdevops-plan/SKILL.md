@@ -10,7 +10,7 @@ Before planning anything, search the code, merged PRs, branches and the queue an
 
 ## 2. Triage (once)
 Read the project's `AGENTS.md`, PRD and architecture doc.
-Follow the recipe `references/detect_project.md` on `<dir>` (Read, Glob, Grep). It reports the stack, workspace packages, Flutter/Dart constraints, targets present (`windows/`, `android/`, `ios/`, `web/`, `macos/`, `linux/`), state, routing, model and database libraries, codegen use, lints, tests count, an ownership file, and a `.nowa/` folder (visual builder in use).
+Follow the recipe `references/detect_project.md` on `<dir>` (Read, Glob, Grep). It reports the stack, workspace packages, Flutter/Dart constraints (or the React web facts), targets present (`windows/`, `android/`, `ios/`, `web/`, `macos/`, `linux/`), state, routing, model and database libraries, codegen use, lints, tests count, an ownership file, and a `.nowa/` folder (visual builder in use).
 
 ## 3. Questions
 List what is already decided, each with its source. Ask everything still open that the user alone knows, in question boxes, with your default filled in; never assume. Usually up to five; a large feature may need more, in rounds. Typical:
@@ -20,6 +20,7 @@ List what is already decided, each with its source. Ask everything still open th
 - Is a visual builder editing part of the UI? Which package?
 - Anything they must use or must avoid (packages, licences).
 - UI work: mockup options first? (section 6, Mockups).
+- New React web app: styling, once per app: Tailwind (default), Material UI, or custom CSS. One, never mixed (`fsdevops/references/web-react-stack.md`).
 
 ## 4. Research
 Apply the router's Official first rule and cite the source for each choice. Link the official pages the plan depends on (`fsdevops/references/official-docs.md`); re-fetch any page whose rule decides the design. Mark anything not verified.

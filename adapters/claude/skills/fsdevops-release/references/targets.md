@@ -14,5 +14,13 @@
 ## iOS
 - Needs macOS: `flutter build ipa`, upload to TestFlight. On Windows use a cloud macOS service the user picks; mark local iOS steps NOT RUN.
 
-## Web
+## Web (Flutter)
 - `flutter build web --wasm --release` → `build/web/`; deploy as static files (for example Cloudflare Pages). Set the base href if not served at `/`.
+
+## Web (React)
+- Build: `bun run build` → `dist/`, from a clean checkout; record size. Deploy as static files on the host the user picks.
+- SPA fallback: unknown paths must return `index.html`. On Cloudflare Pages that happens when there is no top-level `404.html`; test a deep link and a missing asset.
+- Headers: CSP and the rest from `fsdevops-security/references/web.md` (Cloudflare Pages: a `_headers` file in the output folder). Check them on the deployed URL.
+- Preview first: deploy a preview, run the main journeys on it. Preview URLs may be public by default; no real data, and tell the user.
+- Rollback: know the previous good deployment and the host's rollback step before going live; keep API changes compatible with it.
+- Every deploy, preview included, needs the user's yes.

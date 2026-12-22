@@ -1,6 +1,6 @@
 # Full-Stack DevOps (`fsdevops`)
 
-A Claude plugin that takes an app from idea to release: plan, build, update, test, review and ship. **Flutter first** (Windows desktop, then Android, iOS and web). More stacks (React, Next.js and others) plug in later as their own build skills, sharing the same lifecycle.
+A Claude plugin that takes an app from idea to release: plan, build, update, test, review and ship. **Flutter first** (Windows desktop, then Android, iOS and web). **React + TypeScript web apps** have their own build skill. Other stacks plug in later the same way; Next.js is plan only.
 
 **Download:** [fsdevops.plugin](https://github.com/syncwin/fsdevops/releases/latest/download/fsdevops.plugin) (always the latest release)
 
@@ -8,8 +8,8 @@ A Claude plugin that takes an app from idea to release: plan, build, update, tes
 `/fsdevops` (or just ask to build, fix, test, review or release app code) runs:
 
 1. **Plan** (`fsdevops-plan`): detects the project, asks what is still open, writes a PRD or change brief, gets one approval.
-2. **Build**: `fsdevops-flutter-build` for new apps and modules (pub workspace, module registry with runtime on/off, Riverpod 3, go_router, Material 3 tokens), `fsdevops-maintain` for changes.
-3. **QA gate**: format, fix, analyze, test, codegen and a release build, reported as PASS / FAIL / NOT RUN.
+2. **Build**: `fsdevops-flutter-build` for new apps and modules (pub workspace, module registry with runtime on/off, Riverpod 3, go_router, Material 3 tokens), `fsdevops-react-build` for React web apps (Bun, React Router, TanStack Query, one styling choice, atomic design), `fsdevops-maintain` for changes.
+3. **QA gate**: format, fix, analyze, test, codegen and a release build (web: format, lint, types, unit, build, size, end-to-end, axe), reported as PASS / FAIL / NOT RUN.
 4. **Critique** (UI work): `fsdevops-critic`, a read-only design and UX pass with severity, evidence and fix.
 5. **Independent review** by a read-only agent, one lens per pass.
 6. **Release**: versions, changelog, Windows / Android / iOS / web packaging.
@@ -17,6 +17,7 @@ A Claude plugin that takes an app from idea to release: plan, build, update, tes
 Role skills: designer (UI/UX), API and offline data, security, performance, devops, release. Always applied: write less (lean coding), coding standards, i18n, accessibility.
 
 ## Requirements
+- React web: Bun, plus Node for Playwright.
 - Flutter SDK on PATH (Dart 3.9+ for the Dart MCP server). Windows desktop builds need Visual Studio with "Desktop development with C++".
 - Without the SDK the plugin still plans and writes code; gate steps report NOT RUN with the command to run.
 

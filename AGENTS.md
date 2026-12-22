@@ -1,8 +1,8 @@
 # fsdevops agent guide
 
-Full-Stack DevOps Claude plugin: app lifecycle (plan, build, update, verify, review, release), Flutter first.
+Full-Stack DevOps Claude plugin: app lifecycle (plan, build, update, verify, review, release), Flutter first, plus React + TypeScript web apps.
 
-**Structure:** `adapters/claude/` is the shipped plugin (text only: `.claude-plugin/plugin.json`, `.mcp.json`, `skills/fsdevops*` router + 12 skills with recipes in `references/`, `agents/fsdevops-code-review.md`, `evals/` (trigger evals and `router/cases.json`), `prompts/`, README, CHANGELOG, LICENSE); `dev/` holds maintainer-only Python and the old hook (never shipped); `docs/`, `.claude-plugin/marketplace.json` (source `./adapters/claude`). `main` is the only branch.
+**Structure:** `adapters/claude/` is the shipped plugin (text only: `.claude-plugin/plugin.json`, `.mcp.json`, `skills/fsdevops*` router + 13 skills with recipes in `references/`, `agents/fsdevops-code-review.md`, `evals/` (trigger evals and `router/cases.json`), `prompts/`, README, CHANGELOG, LICENSE); `dev/` holds maintainer-only Python and the old hook (never shipped); `docs/`, `.claude-plugin/marketplace.json` (source `./adapters/claude`). `main` is the only branch.
 
 ## Commands
 - Strict validation (must pass): `python <aiaddon>/dev/aiaddon-review/scripts/validate_extension.py adapters/claude --strict --target directory --require-meta author,company`

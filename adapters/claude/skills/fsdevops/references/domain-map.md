@@ -6,6 +6,7 @@
 | Write-less discipline, coding standards, i18n, accessibility rules | `fsdevops/references/*` |
 | PRD, change brief, approval, project detection | `fsdevops-plan` |
 | App structure, workspace, module registry, state, routing, theming, platforms | `fsdevops-flutter-build` |
+| React web structure, routing, state, forms, styling, web tests | `fsdevops-react-build` |
 | Safe changes to existing code, migrations, parity | `fsdevops-maintain` |
 | Widgets, adaptive layout, design tokens in code, feed/list UI | `fsdevops-design` |
 | API client, models, auth tokens, offline cache and outbox, sync | `fsdevops-api` |

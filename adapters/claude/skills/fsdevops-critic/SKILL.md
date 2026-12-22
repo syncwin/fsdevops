@@ -1,11 +1,11 @@
 ---
 name: fsdevops-critic
-description: Use on every UI change, and when the user asks for a UX critique, a design review, "does this screen feel right" or a visual hierarchy or consistency check of an app they built. Critique stage of Full-Stack DevOps. A read-only design and UX critique of finished Flutter UI after the build and before the fsdevops-review pass. Judges against the approved brief through UX heuristics, task flow, visual hierarchy, consistency, states, accessibility and UI copy, with screenshots or code as evidence. Reports structured findings with severity, evidence and fix, only at confidence 80 or higher, and ends with a one-line verdict. Never edits.
+description: Use on every UI change, and when the user asks for a UX critique, a design review, "does this screen feel right" or a visual hierarchy or consistency check of an app they built. Critique stage of Full-Stack DevOps. A read-only design and UX critique of finished Flutter or React web UI after the build and before the fsdevops-review pass. Judges against the approved brief through UX heuristics, task flow, visual hierarchy, consistency, states, accessibility and UI copy, with screenshots or code as evidence. Reports structured findings with severity, evidence and fix, only at confidence 80 or higher, and ends with a one-line verdict. Never edits.
 ---
 
 # FSDevOps Critic
 
-Read-only judge. It never edits, rebuilds or re-plans; every finding names the owning skill and the smallest fix. Builders (`fsdevops-design`, `fsdevops-flutter-build`, `fsdevops-maintain`) fix.
+Read-only judge. It never edits, rebuilds or re-plans; every finding names the owning skill and the smallest fix. Builders (`fsdevops-design`, `fsdevops-flutter-build`, `fsdevops-react-build`, `fsdevops-maintain`) fix.
 
 Position in the lifecycle: after the build (and the `fsdevops-qa` gate), before `fsdevops-review`. Runs on every UI change, not only when asked; skip when the change has no UI.
 

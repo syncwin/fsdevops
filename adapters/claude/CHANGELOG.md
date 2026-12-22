@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.9.0] - 2026-12-23
+
+### Added
+- `fsdevops-react-build`: React + TypeScript web apps (Bun, React Router, one styling choice, atomic design for shared parts, data, forms, testing).
+- Web gate (format, lint, types, unit, build, bundle size, end-to-end, axe), web release target, web security reference, React detection and routing.
+
+### Changed
+- `web-react-stack.md` is now the build standard; React web is supported (Next.js plan only, React Native not supported).
+- Documentation gate recipe counts web code under `src/`. Planning asks the styling choice for new React apps.
+
 ## [0.8.1] - 2026-12-23
 
 ### Changed

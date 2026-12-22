@@ -12,8 +12,8 @@
       "name": "fsdevops",
       "displayName": "Full-Stack DevOps",
       "source": "./adapters/claude",
-      "version": "0.8.1",
-      "description": "Build, update, test, review and release apps with a mechanical QA gate and an independent reviewer. Flutter first: Windows desktop, then Android, iOS and web.",
+      "version": "0.9.0",
+      "description": "Build, update, test, review and release apps with a mechanical QA gate and an independent reviewer. Flutter first: Windows desktop, then Android, iOS and web; plus React + TypeScript web apps.",
       "author": {
         "name": "@wasimness",
         "email": "support@syncwin.com",
@@ -22,7 +22,7 @@
       "homepage": "https://syncwin.com",
       "license": "MIT",
       "category": "development",
-      "keywords": ["flutter", "dart", "desktop", "mobile", "web", "code-review"]
+      "keywords": ["flutter", "react", "dart", "desktop", "mobile", "web", "code-review"]
     }
   ]
 }

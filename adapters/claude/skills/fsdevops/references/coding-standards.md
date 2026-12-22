@@ -1,6 +1,7 @@
 # Coding standards (foundational)
 
 Source of truth: Effective Dart and the Dart linter (`official-docs.md`). These are the house rules on top.
+React web: the formatting, naming and structure rules are in `fsdevops-react-build/references/foundations.md`; the documentation standard and tests below apply, with `package.json` in place of `pubspec.yaml`.
 
 ## Formatting and lints
 - `dart format` always; never hand-format.
@@ -26,7 +27,7 @@ Every project this plugin builds has these files from the first scaffold and kee
 - **`README.md` + `docs/`**: short. `README.md` = what it is, quick start, link to `docs/`; when the app targets a third-party tool, also name it, link its official page, say who to ask and add a no-affiliation line. `docs/setup.md` (install, run, test), `docs/architecture.md` (packages, modules, state, routing, data flow), `docs/ops.md` (build, release, config, troubleshooting). `///` doc comments on public APIs only (why, not what). Package READMEs: purpose, public API, how to test.
 - **`CHANGELOG.md`**: Keep a Changelog 1.1.0 + Semantic Versioning 2.0.0. Starts at `0.0.1`. Top section `## [Unreleased]`; released sections `## [X.Y.Z] - YYYY-MM-DD`; categories only `### Added`, `### Changed`, `### Deprecated`, `### Removed`, `### Fixed`, `### Security`. One line per user-visible change, written for users. Patch for fixes, minor for features. Pre-1.0 (`0.y.z`) = beta. `1.0.0` only when the owner says so.
 - **`AGENTS.md`**: updated in the same change as the rules, commands or structure it describes. One created for a project includes model routing: the strongest model plans and reviews, cheaper models execute.
-- **`docs/features/`**: one file per feature, `docs/features/<feature-slug>.md` (slug = lowercase, hyphens; the folder under `lib/src/` or `lib/features/`, or the module package name), plus `docs/features/README.md`, an index table:
+- **`docs/features/`**: one file per feature, `docs/features/<feature-slug>.md` (slug = lowercase, hyphens; the folder under `lib/src/`, `lib/features/` or `src/features/`, or the module package name), plus `docs/features/README.md`, an index table:
 
   `| Feature | Status | Since | File |` (one row per feature; Status and Since equal the feature file's)
 

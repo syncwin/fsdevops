@@ -1,11 +1,12 @@
 ---
 name: fsdevops-design
-description: Use when the user asks directly for layout, widget or feed-UI questions. UI role skill of Full-Stack DevOps for Flutter. Builds widgets and screens, adaptive layouts across desktop, tablet, phone and web (window size classes, NavigationRail and NavigationBar, keyboard and mouse on desktop), feed and list UIs with mixed card types and swipe actions, loading, empty and error states, and design tokens in code. Loaded by the build skills when a plan touches UI. Also acts as the UI/UX designer of a change: reuses packages/ui and the Widgetbook catalog first, keeps design tokens in one place, designs every state, applies accessibility rules, and gathers visual evidence (screenshots per size class, light and dark, 200% text).
+description: Use when the user asks directly for layout, widget or feed-UI questions. UI role skill of Full-Stack DevOps for Flutter and React web. Builds widgets and screens, adaptive layouts across desktop, tablet, phone and web (window size classes, NavigationRail and NavigationBar, keyboard and mouse on desktop), feed and list UIs with mixed card types and swipe actions, loading, empty and error states, and design tokens in code. Loaded by the build skills when a plan touches UI. Also acts as the UI/UX designer of a change: reuses packages/ui and the Widgetbook catalog first, keeps design tokens in one place, designs every state, applies accessibility rules, and gathers visual evidence (screenshots per size class, light and dark, 200% text).
 ---
 
 # FSDevOps UI Developer
 
 Applies `fsdevops/references/accessibility.md`, `i18n.md` and `fsdevops-flutter-build/references/theming.md`.
+React web: `fsdevops-react-build/references/components.md` replaces the Flutter widget, navigation, theming and Widgetbook specifics; the design workflow, states and visual QA still apply.
 
 ## Adaptive layout
 - Size classes from `MediaQuery.sizeOf(context).width`: compact <600, medium <840, expanded >=840.
