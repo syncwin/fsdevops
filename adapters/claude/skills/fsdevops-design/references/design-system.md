@@ -44,4 +44,4 @@ Pick per screen: single column, list-detail, or multi-pane at each size class; n
 - Catalog use-cases double as screenshot sources for visual QA.
 
 ## Copy
-Ease of use comes first. Labels are verbs in Title Case; buttons carry icons; short helpful text sits where it is needed; error text says what happened and how to fix it; one term per concept; strings through `i18n.md`, with room for longer translations.
+Ease of use comes first. Labels are verbs in Title Case unless the product says otherwise; buttons carry icons; short helpful text sits where it is needed; error text says what happened and how to fix it; one term per concept; strings through `i18n.md`, with room for longer translations.
