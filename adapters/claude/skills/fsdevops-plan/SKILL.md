@@ -19,6 +19,7 @@ List what is already decided, each with its source. Ask everything still open th
 - Backend: existing API/OpenAPI spec, or none yet (mock repositories).
 - Is a visual builder editing part of the UI? Which package?
 - Anything they must use or must avoid (packages, licences).
+- UI work: mockup options first? (section 6, Mockups).
 
 ## 4. Research
 Apply the router's Official first rule and cite the source for each choice. Link the official pages the plan depends on (`fsdevops/references/official-docs.md`); re-fetch any page whose rule decides the design. Mark anything not verified.
