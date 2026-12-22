@@ -1,7 +1,7 @@
 # Coding standards (foundational)
 
 Source of truth: Effective Dart and the Dart linter (`official-docs.md`). These are the house rules on top.
-React web: the formatting, naming and structure rules are in `fsdevops-react-build/references/foundations.md`; the documentation standard and tests below apply, with `package.json` in place of `pubspec.yaml`.
+React web: the formatting, naming and structure rules are in `react/foundations.md`; the documentation standard and tests below apply, with `package.json` in place of `pubspec.yaml`.
 
 ## Formatting and lints
 - `dart format` always; never hand-format.

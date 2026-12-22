@@ -4,7 +4,7 @@ Use Glob, Read and Grep (or Bash) in the project folder `<dir>` (default: the cu
 
 1. **Stack.**
    - Any `pubspec.yaml` found: `flutter` if any of them has `dependencies:` with `flutter:` and `sdk: flutter`, else `dart`.
-   - `package.json` (root or app folders): `react web` when `react` is a dependency and `next`, `react-native`, `expo` are not; `next` → "next.js (plan only)"; `react-native` or `expo` → "react native (not supported)"; otherwise "node (not supported yet)". A `manifest.json` with `manifest_version` → "browser extension (not supported yet)". Report both stacks when a Flutter pubspec and a React `package.json` coexist.
+   - Every `package.json` (skip `node_modules`, `dist`): `react` when one has `react` as a dependency and not `next`, `react-native` or `expo`. Otherwise `next` → "next (not supported: plan only)"; `react-native` or `expo` → "react-native (not supported)"; else "node (not supported yet)". Beside a React app, list any of these as unsupported. **Flutter wins when both exist**; a Dart package gives way only to a React app. A `manifest.json` with `manifest_version` → "browser extension (not supported yet)".
    - Folder has files but none of the above: `unknown`. Empty folder: `empty`.
 2. **Packages:** for every `pubspec.yaml`: relative folder (`.` for the root), `name:`, whether it is a Flutter package, its Dart `sdk:` constraint.
 3. **Workspace:** true when the root `pubspec.yaml` has a top-level `workspace:` key.
@@ -20,6 +20,6 @@ Use Glob, Read and Grep (or Bash) in the project folder `<dir>` (default: the cu
 6. **Builder:** a `.nowa` file or folder anywhere means a visual builder (Nowa): follow the ownership rules (`fsdevops/references/ownership.md`).
 7. **Ownership file:** whether `.claude/ownership.md` exists.
 8. **Tests:** the number of `*_test.dart` files.
-9. **React web only:** package manager (from the lockfile: `bun.lock`, `bun.lockb`, `package-lock.json`, `pnpm-lock.yaml`, `yarn.lock`); TypeScript; which of bun or vite bundling, react-router or @tanstack/react-router, tailwindcss, @mui/material, `*.module.css`, @tanstack/react-query, zustand, react-hook-form, zod; test tools (bun test, vitest, jest, @playwright/test, axe); the `package.json` script names; `docs/components.md`; the number of `*.test.*` and `*.spec.*` files.
+9. **React web only:** package manager (lockfile: `bun.lock`, `bun.lockb`, `pnpm-lock.yaml`, `yarn.lock`, `package-lock.json`, `npm-shrinkwrap.json`; else `packageManager`; else none, and the gate uses npm); bundler (vite, bun or other); TypeScript (dependency or `tsconfig.json`); styling (tailwind, mui, css); routing, state and data libraries; test tools; `package.json` script names; `docs/components.md`; instead of item 8, the number of `*.test.*` and `*.spec.*` files.
 
 Never invent a fact that these checks did not show.

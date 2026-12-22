@@ -1,6 +1,6 @@
 # Recipe: format Dart files after every edit
 
-This is a manual step, not automation. Do it yourself: it is a required step in the build skills (`fsdevops-flutter-build`, `fsdevops-maintain`) after each batch of edits, and in `fsdevops-qa` before the gate.
+This is a manual step, not automation. Do it yourself: it is a required step in the build skills (`fsdevops-desktop-build`, `fsdevops-mobile-build`, `fsdevops-web-build`, `fsdevops-maintain`) after each batch of edits, and in `fsdevops-qa` before the gate.
 
 ## Steps
 1. List the `.dart` files you created or changed in this step. Skip generated files (`*.g.dart`, `*.freezed.dart`) and files that no longer exist.

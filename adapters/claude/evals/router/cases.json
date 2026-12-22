@@ -83,11 +83,11 @@
     },
     {
       "prompt": "build me a small Windows desktop app to track habits",
-      "expected": "fsdevops-flutter-build"
+      "expected": "fsdevops-desktop-build"
     },
     {
       "prompt": "scaffold the approved app with feed and tasks modules",
-      "expected": "fsdevops-flutter-build"
+      "expected": "fsdevops-desktop-build"
     },
     {
       "prompt": "run the gate on my project",
@@ -109,13 +109,53 @@
       "prompt": "I need this finished properly this week",
       "expected": "ask"
     },
-    {"prompt": "build me a React web app for tracking invoices", "expected": "fsdevops-react-build"},
-    {"prompt": "add a settings page with React Router and Zustand", "expected": "fsdevops-react-build"},
-    {"prompt": "set up Tailwind in my TypeScript web app", "expected": "fsdevops-react-build"},
-    {"prompt": "build me a Flutter web app for my team", "expected": "fsdevops-flutter-build"},
-    {"prompt": "fix the crash in my React app", "expected": "fsdevops-maintain"},
-    {"prompt": "review my React code", "expected": "fsdevops-review"},
-    {"prompt": "how do I set up a React Native project", "expected": "ask"},
-    {"prompt": "build me a Next.js app", "expected": "ask"}
+    {
+      "prompt": "build me a React web app for tracking invoices",
+      "expected": "fsdevops-web-build"
+    },
+    {
+      "prompt": "add a settings page with React Router and Zustand",
+      "expected": "fsdevops-web-build"
+    },
+    {
+      "prompt": "set up Tailwind in my TypeScript web app",
+      "expected": "fsdevops-web-build"
+    },
+    {
+      "prompt": "build me a Flutter web app for my team",
+      "expected": "fsdevops-web-build"
+    },
+    {
+      "prompt": "fix the crash in my React app",
+      "expected": "fsdevops-maintain"
+    },
+    {
+      "prompt": "review my React code",
+      "expected": "fsdevops-review"
+    },
+    {
+      "prompt": "how do I set up a React Native project",
+      "expected": "ask"
+    },
+    {
+      "prompt": "build me a Next.js app",
+      "expected": "ask"
+    },
+    {
+      "prompt": "build me an Android app to track expenses",
+      "expected": "fsdevops-mobile-build"
+    },
+    {
+      "prompt": "add a new feature to my iOS app",
+      "expected": "fsdevops-mobile-build"
+    },
+    {
+      "prompt": "build me a web app for bookings",
+      "expected": "fsdevops-web-build"
+    },
+    {
+      "prompt": "build me a Chrome extension that saves tabs",
+      "expected": "fsdevops-plan"
+    }
   ]
 }

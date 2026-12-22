@@ -6,7 +6,7 @@ description: Use when the user asks directly for API, models, offline or sync qu
 # FSDevOps API Developer
 
 ## Client
-React web: client and auth setup are in `fsdevops-react-build/references/data.md`; the rules below apply, the Dart libraries do not.
+React web: client and auth setup are in `fsdevops/references/react/data.md`; the rules below apply, the Dart libraries do not.
 
 - One HTTP client per app (existing one wins; default `dio`). Base URL and flags from config per flavor, never hard-coded secrets (`fsdevops-security`).
 - OpenAPI spec available: generate the client and models in CI-reproducible steps; commit the spec, not hand edits to generated files.

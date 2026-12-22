@@ -1,6 +1,6 @@
 # Recipe: mechanical QA gate (Flutter, Dart and React web)
 
-Flutter and Dart: everything up to "Web gate". React web (`package.json`, no `pubspec.yaml`): the "Web gate" section only. A repo with both runs both.
+Flutter and Dart: everything up to "Web gate". React web (stack `react` in `fsdevops-plan/references/detect_project.md`): the "Web gate" section only. Flutter wins when both exist.
 
 Do these steps with Bash and the Dart MCP server (`analyze_files`, `pub`, tests) when connected. Run at the workspace root (the folder with the root `pubspec.yaml`). Report a table: `Step | Result | Detail`, with the Flutter version line on top. Every step is PASS, FAIL or NOT RUN; NOT RUN is never a pass.
 
@@ -29,23 +29,23 @@ Each command runs in `<dir>` with a 30 minute limit, as an argument list (no she
 Overall: FAIL if any step FAILs. A failed run is reported as is; never fix while gating (fixes happen in the router's fix loop). Prefer the Dart MCP tools when connected, with the same reporting rules.
 
 ## Web gate
-Inputs: `<dir>` (stop with "No package.json in <dir>" without one), optional `fix` (run the `format` script and `eslint . --fix` first, then review the diff). Each command runs in `<dir>` with a 30 minute limit; keep the last 15 output lines; note `bun --version`. Use the project's package manager (lockfile); the standard is Bun.
+Inputs: `<dir>`, `target` (only `none` matters: it skips the build). No web `fix` option: it is NOT RUN ("Flutter only; run the project's own fix scripts"). Package manager: from the lockfile, else `packageManager` in `package.json`, else npm; note its `--version`. The gate installs nothing. Each step is `<pm> run <script>` in `<dir>` with a 30 minute limit; keep the last lines.
 
-A step runs its `package.json` script. **A missing script, tool or prerequisite is NOT RUN, never a pass**; name what to add. Read each script first: one that does not run the named check (for example `echo ok`) is FAIL.
+**A missing script or tool is NOT RUN, never a pass**: no such script, package manager not on PATH, exit 127 or 9009, or "is not recognized as an internal or external command".
 
-Before the steps: `bun ci` (install from the lockfile). If it fails or Bun is missing, the steps that need packages are NOT RUN (a failed install is also FAIL). Then, in this order:
+In this order:
 
-| Step | Script | PASS when |
+| Step | Script | Extra rule |
 |---|---|---|
-| 1. format | `format:check` | exit 0 |
-| 2. lint | `lint` | exit 0 |
-| 3. types | `typecheck` | exit 0 (a successful build does not prove types) |
-| 4. unit | `test` | exit 0; no `*.test.*` or `*.spec.*` under `src/` is FAIL |
-| 5. build | `build` | exit 0 |
-| 6. bundle size | `size` | exit 0 against the PRD budget; NOT RUN if step 5 did not pass or there is no budget |
-| 7. end-to-end | `test:e2e` | exit 0; no Node or browsers is NOT RUN |
-| 8. axe | `test:a11y` | exit 0, no violations; no Node or browsers is NOT RUN |
+| 1. format | `format:check` | |
+| 2. lint | `lint` | |
+| 3. types | `typecheck` | a successful build does not prove types |
+| 4. unit | `test` | |
+| 5. build | `build` | `--target none`: NOT RUN |
+| 6. bundle size | `size` | NOT RUN without a passing build |
+| 7. e2e | `e2e` | |
+| 8. axe | `a11y` | |
 
-Then `docs`: follow `docs_gate.md`, reported as in the Flutter `docs` step.
+PASS is exit 0; any other exit is FAIL (show the last 5 lines). Then, last, `docs`: follow `docs_gate.md`, reported as in the Flutter `docs` step.
 
 Overall: FAIL if any step FAILs. List NOT RUN steps in the verdict; never fix while gating.

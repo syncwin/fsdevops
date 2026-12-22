@@ -8,7 +8,9 @@ A Claude plugin that takes an app from idea to release: plan, build, update, tes
 `/fsdevops` (or just ask to build, fix, test, review or release app code) runs:
 
 1. **Plan** (`fsdevops-plan`): detects the project, asks what is still open, writes a PRD or change brief, gets one approval.
-2. **Build**: `fsdevops-flutter-build` for new apps and modules (pub workspace, module registry with runtime on/off, Riverpod 3, go_router, Material 3 tokens), `fsdevops-react-build` for React web apps (Bun, React Router, TanStack Query, one styling choice, atomic design), `fsdevops-maintain` for changes.
+2. **Build**, by platform: `fsdevops-desktop-build` and `fsdevops-mobile-build` (Flutter), `fsdevops-web-build` (React + TypeScript or Flutter web); `fsdevops-maintain` for changes. Browser extensions are coming.
+
+   **Renamed in 0.9.0:** `fsdevops-flutter-build` is now `fsdevops-desktop-build`, `fsdevops-mobile-build` and `fsdevops-web-build`. "flutter build" requests are routed to the right one.
 3. **QA gate**: format, fix, analyze, test, codegen and a release build (web: format, lint, types, unit, build, size, end-to-end, axe), reported as PASS / FAIL / NOT RUN.
 4. **Critique** (UI work): `fsdevops-critic`, a read-only design and UX pass with severity, evidence and fix.
 5. **Independent review** by a read-only agent, one lens per pass.

@@ -8,7 +8,7 @@ description: Use when the user asks directly to review any Flutter or React code
 Read-only. Scope: the folder and the approved brief; never the build transcript. When the caller gives a `git diff` or its file list, list the files to review from it. On a fix-loop re-run, only changed files.
 
 ## Lenses (one narrow lens per pass)
-React web: read the Flutter terms below as their React forms: effects and hook rules, state ownership (`fsdevops-react-build/references/data.md`), XSS and bundle secrets (`fsdevops-security/references/web.md`), rerenders and bundle size.
+React web: read the Flutter terms below as their React forms: effects and hook rules, state ownership (`fsdevops/references/react/data.md`), XSS and bundle secrets (`fsdevops-security/references/web.md`), rerenders and bundle size.
 
 | Lens | Look for |
 |---|---|

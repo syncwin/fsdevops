@@ -1,9 +1,9 @@
 # Components and design tokens
 
-Design rules (reuse ladder, tokens, states, copy) are in `fsdevops-design/references/design-system.md` and apply here; read `packages/ui` as `src/components/` and its Widgetbook catalog as `docs/components.md`.
+Design rules (tokens, states, copy) are in `fsdevops-design/references/design-system.md` and apply here; read `packages/ui` as `src/components/` and its Widgetbook catalog as `docs/components.md`.
 
-## Atomic design: the one structure for parts
-tokens -> atoms -> molecules -> organisms -> templates -> pages
+## Atomic design in React
+The rule and reuse ladder: `fsdevops-design/references/design-system.md`, "Reuse before building". React homes:
 
 | Level | Is | Home |
 |---|---|---|
@@ -13,13 +13,11 @@ tokens -> atoms -> molecules -> organisms -> templates -> pages
 | Template | page layout without data | `src/components/templates/` |
 | Page | a template plus real data | `src/features/<feature>/` |
 
-- A part uses only parts of a lower level.
 - Atoms and molecules hold no data fetching or app state; components take data and callbacks.
 - Every value comes from tokens.
-- Before a new part: search the inventory, then reuse, then extend with a variant, and only then build new, at the lowest level that fits. Never copy.
 - The inventory, `docs/components.md`, lists each part with its level, variants and `file:line`.
 - One-off markup is not forced into a level (the lean ladder still applies: no part without a use).
-- A second product needing the same parts: move them to one shared package (`fsdevops/references/web-react-stack.md`, "Monorepo").
+- The shared library is one package (`../web-react-stack.md`, "Monorepo").
 
 Native elements first (`button`, `a`, `label`, `dialog`); a `div` with a click handler is a defect. Icon-only controls have an accessible name. Every input has a visible label.
 

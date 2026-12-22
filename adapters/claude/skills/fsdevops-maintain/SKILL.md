@@ -6,7 +6,7 @@ description: Use when the user asks directly for safe-change or upgrade question
 # FSDevOps Maintainer
 
 ## Before changing
-React web: the same rules; format with the project's `format` script and follow `fsdevops-react-build/references/` for state, routing and styling.
+React web: the same rules; format with the project's `format` script and follow `fsdevops/references/react/` for state, routing and styling.
 
 1. Read the files the brief names and their tests. Run the gate once to get a baseline (`fsdevops-qa`); record what already fails so you don't take the blame for it or hide it.
 2. Check `.claude/ownership.md` (`fsdevops/references/ownership.md`). Builder-owned path: commit first, then follow the builder-safe rules. Generated path: change the source and regenerate.

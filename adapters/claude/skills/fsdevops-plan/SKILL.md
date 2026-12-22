@@ -14,13 +14,14 @@ Follow the recipe `references/detect_project.md` on `<dir>` (Read, Glob, Grep). 
 
 ## 3. Questions
 List what is already decided, each with its source. Ask everything still open that the user alone knows, in question boxes, with your default filled in; never assume. Usually up to five; a large feature may need more, in rounds. Typical:
+- Tech: ask once per piece of work, here, before any code, with the detected current tech as the suggested default (not again before each small edit). Never switch or assume silently. New web: React + TypeScript (suggested) or Flutter. Desktop and mobile: Flutter.
 - App name and a short code prefix for packages (propose candidates from the name).
 - Targets and order (default: Windows desktop first, then Android, iOS, web).
 - Backend: existing API/OpenAPI spec, or none yet (mock repositories).
 - Is a visual builder editing part of the UI? Which package?
 - Anything they must use or must avoid (packages, licences).
 - UI work: mockup options first? (section 6, Mockups).
-- New React web app: styling, once per app: Tailwind (default), Material UI, or custom CSS. One, never mixed (`fsdevops/references/web-react-stack.md`).
+- New React app: styling, once per app: Tailwind (default), Material UI, or custom CSS. One, never mixed (`fsdevops/references/web-react-stack.md`).
 
 ## 4. Research
 Apply the router's Official first rule and cite the source for each choice. Link the official pages the plan depends on (`fsdevops/references/official-docs.md`); re-fetch any page whose rule decides the design. Mark anything not verified.

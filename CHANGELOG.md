@@ -3,12 +3,16 @@
 ## [0.9.0] - 2026-12-23
 
 ### Added
-- `fsdevops-react-build`: React + TypeScript web apps (Bun, React Router, one styling choice, atomic design for shared parts, data, forms, testing).
-- Web gate (format, lint, types, unit, build, bundle size, end-to-end, axe), web release target, web security reference, React detection and routing.
+- React + TypeScript web apps (Bun, React Router, one styling choice, atomic design) with shared docs `references/react/` and `references/typescript.md`.
+- Web gate (format, lint, types, unit, build, bundle size, end-to-end, axe), web release target, web security reference, React detection.
+- Atomic design rule in "Reuse before building".
 
 ### Changed
-- `web-react-stack.md` is now the build standard; React web is supported (Next.js plan only, React Native not supported).
-- Documentation gate recipe counts web code under `src/`. Planning asks the styling choice for new React apps.
+- Build skills are split by platform: `fsdevops-web-build`, `fsdevops-desktop-build`, `fsdevops-mobile-build`. Flutter docs are shared in `references/flutter/`.
+- The plan step asks the tech once per piece of work. Documentation gate counts web code under `src/`.
+
+### Removed
+- Renamed: `fsdevops-flutter-build` is gone; use the three platform skills ("flutter build" requests are routed to them).
 
 ## [0.8.1] - 2026-12-23
 

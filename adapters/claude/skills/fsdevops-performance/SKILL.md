@@ -6,7 +6,7 @@ description: Use when the user asks directly for jank, slow startup, large build
 # FSDevOps Performance Engineer
 
 ## Budgets (house defaults; the PRD may tighten)
-React web: budget Core Web Vitals (LCP 2.5 s, INP 200 ms, CLS 0.1) and the compressed bundle size in the PRD; split by route (`fsdevops-react-build/references/foundations.md`); measure the production build with browser tools. The Flutter lines below do not apply.
+React web: budget Core Web Vitals (LCP 2.5 s, INP 200 ms, CLS 0.1) and the compressed bundle size in the PRD; split by route (`fsdevops/references/react/foundations.md`); measure the production build with browser tools. The Flutter lines below do not apply.
 
 - Frames: 16 ms build+raster at 60 Hz on the target device; no jank while scrolling the main list.
 - Startup: first useful screen under 2 s on the first target in release mode.

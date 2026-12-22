@@ -1,6 +1,6 @@
 # Web / desktop React + TypeScript stack (build standard)
 
-The single home of React stack choices; `fsdevops-react-build` says how to apply them. An existing project's choices win. Flutter behaviour is unchanged. Same base choices as the WordPress admin app stack, minus WordPress specifics.
+The single home of React stack choices; `fsdevops-web-build` and `react/` say how to apply them. An existing project's choices win. Flutter behaviour is unchanged. Same base choices as the WordPress admin app stack, minus WordPress specifics.
 
 - **UI:** React + TypeScript, one client-rendered SPA. Talk to the backend only through a versioned JSON API (`/api/v1/...`); never bump a version in place once anything depends on it.
 - **Routing:** React Router, Data mode, lazy routes, a root `ErrorBoundary`.

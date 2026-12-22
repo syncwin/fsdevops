@@ -5,8 +5,8 @@ description: Use when the user asks directly for layout, widget or feed-UI quest
 
 # FSDevOps UI Developer
 
-Applies `fsdevops/references/accessibility.md`, `i18n.md` and `fsdevops-flutter-build/references/theming.md`.
-React web: `fsdevops-react-build/references/components.md` replaces the Flutter widget, navigation, theming and Widgetbook specifics; the design workflow, states and visual QA still apply.
+Applies `fsdevops/references/accessibility.md`, `i18n.md` and `fsdevops/references/flutter/theming.md`.
+React web: `fsdevops/references/react/components.md` replaces the Flutter widget, navigation, theming and Widgetbook specifics; the design workflow, states and visual QA still apply.
 
 ## Adaptive layout
 - Size classes from `MediaQuery.sizeOf(context).width`: compact <600, medium <840, expanded >=840.
