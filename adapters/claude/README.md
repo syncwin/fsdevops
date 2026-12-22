@@ -1,6 +1,6 @@
 # Full-Stack DevOps (Claude plugin)
 
-Plans, builds, updates, verifies, reviews and releases apps, Flutter first (Windows desktop, then Android, iOS and web). It works in Claude Code, Cowork and the desktop app.
+Plans, builds, updates, verifies, reviews and releases apps, Flutter first (Windows desktop, then Android, iOS and web), plus React + TypeScript web apps. It works in Claude Code, Cowork and the desktop app.
 
 ## Install
 
@@ -8,6 +8,8 @@ Plans, builds, updates, verifies, reviews and releases apps, Flutter first (Wind
 /plugin marketplace add syncwin/fsdevops
 /plugin install fsdevops@syncwin-fsdevops
 ```
+
+**Renamed in 0.9.0:** `fsdevops-flutter-build` is now `fsdevops-desktop-build`, `fsdevops-mobile-build` and `fsdevops-web-build`. "flutter build" requests are routed to the right one.
 
 ## Use
 
@@ -18,7 +20,7 @@ The plugin is text only: no hooks, scripts or Python. What used to be scripts an
 | Recipe | Where |
 |---|---|
 | Detect the project | `skills/fsdevops-plan/references/detect_project.md` |
-| Scaffold a Flutter workspace app | `skills/fsdevops-flutter-build/references/scaffold_app.md` |
+| Scaffold a Flutter workspace app | `skills/fsdevops/references/flutter/scaffold_app.md` |
 | Format Dart files after edits | `skills/fsdevops-qa/references/format_dart.md` |
 | Mechanical QA gate | `skills/fsdevops-qa/references/qa_gate.md` |
 | Documentation gate | `skills/fsdevops-qa/references/docs_gate.md` |
@@ -27,6 +29,6 @@ The Dart and Flutter MCP server is declared in `.mcp.json` (`dart mcp-server`, r
 
 ## Skills
 
-`fsdevops` (router), `fsdevops-plan`, `fsdevops-flutter-build`, `fsdevops-maintain`, `fsdevops-qa`, `fsdevops-critic`, `fsdevops-review`, `fsdevops-design`, `fsdevops-api`, `fsdevops-security`, `fsdevops-performance`, `fsdevops-ci`, `fsdevops-release`; agent `fsdevops-code-review` (read-only reviewer).
+`fsdevops` (router), `fsdevops-plan`, `fsdevops-web-build`, `fsdevops-desktop-build`, `fsdevops-mobile-build`, `fsdevops-maintain`, `fsdevops-qa`, `fsdevops-critic`, `fsdevops-review`, `fsdevops-design`, `fsdevops-api`, `fsdevops-security`, `fsdevops-performance`, `fsdevops-ci`, `fsdevops-release`; agent `fsdevops-code-review` (read-only reviewer).
 
 See the root README for install and layout. Contact: see the author entry in `.claude-plugin/plugin.json`.

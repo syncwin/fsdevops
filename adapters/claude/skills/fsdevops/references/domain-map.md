@@ -5,7 +5,8 @@
 | Stack and work-type routing | `fsdevops` |
 | Write-less discipline, coding standards, i18n, accessibility rules | `fsdevops/references/*` |
 | PRD, change brief, approval, project detection | `fsdevops-plan` |
-| App structure, workspace, module registry, state, routing, theming, platforms | `fsdevops-flutter-build` |
+| Desktop, mobile and web app builds and platform settings | `fsdevops-desktop-build`, `fsdevops-mobile-build`, `fsdevops-web-build` |
+| Flutter and React structure, state, routing, theming | `references/flutter/`, `references/react/` |
 | Safe changes to existing code, migrations, parity | `fsdevops-maintain` |
 | Widgets, adaptive layout, design tokens in code, feed/list UI | `fsdevops-design` |
 | API client, models, auth tokens, offline cache and outbox, sync | `fsdevops-api` |

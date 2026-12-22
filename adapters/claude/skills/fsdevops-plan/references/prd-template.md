@@ -27,6 +27,7 @@ Rules: `fsdevops/references/factory-workflow.md`, Evidence block.
 ## Architecture
 - Repo: pub workspace (`apps/<app>`, `packages/<prefix>_core`, `packages/<prefix>_ui`, `packages/<prefix>_<module>`), or single package for small apps.
 - State: Riverpod 3. Routing: go_router. Models: freezed + json_serializable (or plain classes if under three models). Local data: drift (only if offline is in scope).
+- React web instead of the Flutter lines here: `fsdevops/references/web-react-stack.md`; styling: <Tailwind | Material UI | custom CSS>; size budget for the gate: <compressed JS and CSS>.
 - Module registry: yes/no; modules and their on/off source.
 - Ownership: builder-owned paths, generated paths.
 

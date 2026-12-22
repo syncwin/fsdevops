@@ -3,9 +3,11 @@
 ## Master file: `DESIGN.md` at the app repo root
 One source for design decisions that every screen and the critic read. Create it on the first UI task (after `design-direction.md`); update it, never fork it. Sections: Direction (purpose, tone, signature), Colours (roles and reasons, both schemes), Type (families and roles, scale), Spacing, radii, elevation and motion tokens (name and value, pointing to the theme file), Components (what `packages/ui` offers), Avoid (lines from `anti-patterns.md` plus project ones), Decisions (dated). The theme code stays the source of values; `DESIGN.md` says why. No secrets or private data in it.
 
-Flutter theming mechanics live in `fsdevops-flutter-build/references/theming.md`; accessibility in `fsdevops/references/accessibility.md`. This file adds the designer's decisions only.
+Flutter theming mechanics live in `fsdevops/references/flutter/theming.md`; accessibility in `fsdevops/references/accessibility.md`. This file adds the designer's decisions only.
 
 ## Reuse before building
+Build UI by atomic design: tokens, atoms, molecules, organisms, templates, pages. A part uses only lower levels. Before a new part, search the inventory: reuse it, else add a variant, else build it at the lowest level that fits. When a second project needs a part, move it to the shared library instead of copying it.
+
 | Step | Do | Evidence |
 |---|---|---|
 | 1 | Search the shared UI package (`packages/ui`), its catalog and existing screens for the job (not the look) | search terms and hits |

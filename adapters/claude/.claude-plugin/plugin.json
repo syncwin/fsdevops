@@ -1,8 +1,8 @@
 {
   "name": "fsdevops",
   "displayName": "Full-Stack DevOps",
-  "version": "0.8.1",
-  "description": "Full-Stack DevOps: plan, build, update, verify, review and release apps across stacks. Flutter first (Windows desktop, then mobile and web); more stacks plug in later.",
+  "version": "0.9.0",
+  "description": "Full-Stack DevOps: plan, build, update, verify, review and release apps across stacks. Flutter first (Windows desktop, then mobile and web), plus React + TypeScript web apps.",
   "author": {
     "name": "@wasimness",
     "company": "SyncWin",
@@ -14,6 +14,8 @@
   "license": "MIT",
   "keywords": [
     "flutter",
+    "react",
+    "typescript",
     "dart",
     "desktop",
     "windows",
@@ -29,7 +31,7 @@
   "termsOfServiceUrl": "https://syncwin.com/terms-and-conditions/",
   "metadata": {
     "displayName": "Full-Stack DevOps",
-    "version": "0.8.1",
+    "version": "0.9.0",
     "releaseStage": "beta",
     "author": "@wasimness",
     "company": "SyncWin",

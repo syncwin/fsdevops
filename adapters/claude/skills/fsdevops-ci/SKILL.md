@@ -6,6 +6,8 @@ description: Use when the user asks about setup, "flutter doctor" problems, flav
 # FSDevOps CI Engineer
 
 ## Toolchain (Windows first)
+React web: check `bun --version` and `node --version` (Playwright), install with `bun ci`, and run the web gate and `bun audit` in CI; the Flutter items below do not apply.
+
 1. Flutter SDK on PATH: `flutter --version`; `flutter doctor -v`. Install location is the user's choice; ask before installing anything.
 2. Windows desktop: Visual Studio (not VS Code) with "Desktop development with C++" (`Microsoft.VisualStudio.Workload.NativeDesktop`); then `flutter devices` lists `windows`. A Build Tools-only install with that workload also works for CLI builds.
 3. Android: Android SDK + platform-tools; on low-end PCs use a physical phone (USB or wireless debugging) instead of the emulator. `flutter doctor --android-licenses`.

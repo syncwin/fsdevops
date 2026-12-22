@@ -1,11 +1,13 @@
 ---
 name: fsdevops-maintain
-description: Use when the user asks directly for safe-change or upgrade questions. Change stage for existing app code in Full-Stack DevOps. Fixes bugs, refactors, upgrades Flutter, Dart and packages, and migrates state, routing or data layers without breaking behaviour, respecting paths owned by visual builders or code generators. Covers reading before changing, parity lists, small diffs, migrations and rollback. Invoked by fsdevops after an approved change brief.
+description: Use when the user asks directly for safe-change or upgrade questions. Change stage for existing app code in Full-Stack DevOps. Fixes bugs, refactors, upgrades Flutter, Dart, React and packages, and migrates state, routing or data layers without breaking behaviour, respecting paths owned by visual builders or code generators. Covers reading before changing, parity lists, small diffs, migrations and rollback. Invoked by fsdevops after an approved change brief.
 ---
 
 # FSDevOps Maintainer
 
 ## Before changing
+React web: the same rules; format with the project's `format` script and follow `fsdevops/references/react/` for state, routing and styling.
+
 1. Read the files the brief names and their tests. Run the gate once to get a baseline (`fsdevops-qa`); record what already fails so you don't take the blame for it or hide it.
 2. Check `.claude/ownership.md` (`fsdevops/references/ownership.md`). Builder-owned path: commit first, then follow the builder-safe rules. Generated path: change the source and regenerate.
 3. Write the parity list (behaviour that must stay) into the brief if missing.

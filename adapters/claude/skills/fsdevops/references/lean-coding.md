@@ -12,7 +12,7 @@ Be lazy about the solution, never about completeness: every part the task needs 
 ## 2. The ladder (take the first rung that fully works)
 1. **Does it need to exist?** If the plan or request does not require it, skip it and report "skipped: X, add when Y". A vague request gets the smallest version that does the core job.
 2. **Reuse what the project has** (widgets, extensions, providers, helpers), in the surrounding style. Search before writing.
-3. **Dart or Flutter already provides it** (Material/Cupertino widgets, `ThemeData` component themes, `LayoutBuilder`, `Intl`, `dart:collection`). See `flutter-shortcuts.md`.
+3. **Dart or Flutter (React web: the browser or React) already provides it** (Material/Cupertino widgets, `ThemeData` component themes, `LayoutBuilder`, `Intl`, `dart:collection`). See `flutter-shortcuts.md`.
 4. **An installed dependency provides it** (Riverpod, go_router, drift, freezed). A new package never for a few lines; otherwise only with the user's OK after the `fsdevops-security` licence and health check, one package per need.
 5. **One readable line** beats a helper.
 6. **Minimum working code**, nothing speculative.

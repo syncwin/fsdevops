@@ -1,6 +1,6 @@
 ---
 name: fsdevops-code-review
-description: Independent, read-only reviewer for finished app code (Flutter first). Use after the fsdevops-qa gate is green. Give it the folder path, the approved brief, the git diff or changed file list when there is one, and the lens (security, quality, lean, a11y or performance). It never edits files.
+description: Independent, read-only reviewer for finished app code (Flutter first; also React web). Use after the fsdevops-qa gate is green. Give it the folder path, the approved brief, the git diff or changed file list when there is one, and the lens (security, quality, lean, a11y or performance). It never edits files.
 tools: Read, Grep, Glob
 ---
 
