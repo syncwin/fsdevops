@@ -19,6 +19,7 @@ List what is already decided, each with its source. Ask everything still open th
 - Backend: existing API/OpenAPI spec, or none yet (mock repositories).
 - Is a visual builder editing part of the UI? Which package?
 - Anything they must use or must avoid (packages, licences).
+- UI work: mockup options first? (section 6, Mockups).
 
 ## 4. Research
 Apply the router's Official first rule and cite the source for each choice. Link the official pages the plan depends on (`fsdevops/references/official-docs.md`); re-fetch any page whose rule decides the design. Mark anything not verified.
@@ -33,6 +34,8 @@ Apply the router's Official first rule and cite the source for each choice. Link
 
 ## 6. Approval gate
 Show the brief, ask for one yes. The yes covers building and checking in the working folder only; publishing, pushing or signing with real keys needs its own yes.
+
+**Mockups (UI work).** Before any new screen, page, flow or component, or any change that alters look or layout, ask in the section 3 question box whether the user wants mockup options first. After a yes, make 2 to 3 options in Claude's design tool or as images and show them with the brief: this same approval picks one, and only that one is built. Skip only for a bug fix or text correction that restores an approved look. No UI code before the answer and, after a yes, the choice. Record it in the `Mockups` evidence line.
 
 Agent-built change: write the issue with acceptance criteria and name the tests first (`${CLAUDE_PLUGIN_ROOT}/skills/fsdevops/references/factory-workflow.md`).
 

@@ -15,6 +15,7 @@ Format: date · idea · source
 - 2026-11-05 · AI+ contract adoption: when the plugin gets a contract.yaml, add evidence signals changelog_unreleased_updated, feature_docs_updated, feature_index_current, docs_gate_exit_code (rows of docs_gate.py) · User (docs standard)
 
 ## Done
+- 2026-12-23: ask about mockup options before UI work, with a Mockups evidence line - done in 0.8.1 - owner
 - 2026-11-05 · Security first (enterprise level): secure-by-default baseline, threat model in each brief, secret scanning, supply-chain pinning/audit, signed releases, security findings block release · done in 0.3.2 (PR sec/baseline) · User
 - 2026-11-05 · Documentation standard enforced (README + docs/, Keep a Changelog 0.0.1 start, docs/features/ index and template, docs_gate.py in the QA gate); 0.0.1 start and beta-until-1.0 rule · done in 0.3.3 (PR feat/docs-standard) · User
 
