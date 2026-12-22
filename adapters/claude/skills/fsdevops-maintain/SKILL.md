@@ -10,6 +10,7 @@ description: Use when the user asks directly for safe-change or upgrade question
 2. Check `.claude/ownership.md` (`fsdevops/references/ownership.md`). Builder-owned path: commit first, then follow the builder-safe rules. Generated path: change the source and regenerate.
 3. Write the parity list (behaviour that must stay) into the brief if missing.
 4. Research before building: apply the router's Official first rule.
+5. Before writing a widget, follow `fsdevops-design/references/design-system.md`, "Reuse before building".
 
 ## Changing
 - Apply the lean ladder (`fsdevops/references/lean-coding.md`): list touch points first, fix root causes once in shared code, note shortcuts.
@@ -23,6 +24,6 @@ description: Use when the user asks directly for safe-change or upgrade question
 Flutter/Dart SDK, packages, Riverpod 2→3, go_router majors, Gradle/AGP, Windows runner changes.
 
 ## After
-Docs in the same change (`fsdevops/references/coding-standards.md`): `[Unreleased]` line, touched feature files, index. Not done until complete, tested on a real target, and the feature file (including Tests) is updated. Gate, scenarios from the parity list (regression check: approved behaviours still work before release), reviewer. Report lines added versus removed.
+Docs in the same change (`fsdevops/references/coding-standards.md`): `[Unreleased]` line, touched feature files, index. Not done until complete, tested on a real target, and the feature file (including Tests) is updated. Gate, scenarios from the parity list (including the regression check in `fsdevops-qa`), reviewer. Report lines added versus removed.
 
 Finish with a scratchpad: baseline, changes, parity results, follow-ups.

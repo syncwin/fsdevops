@@ -10,7 +10,7 @@ description: Use when the user asks directly for packaging or publishing questio
 2. Version: `version: X.Y.Z+N` in the app's `pubspec.yaml` (semver for X.Y.Z, build number N always increases).
 3. `CHANGELOG.md`: move `[Unreleased]` into `## [X.Y.Z] - date` (keep a fresh empty `[Unreleased]` on top); categories Added / Changed / Deprecated / Removed / Fixed / Security. Feature files and index: Status, Since, Updated and History match X.Y.Z. Pre-1.0 = beta; `1.0.0` only when the owner says. Standard: `fsdevops/references/coding-standards.md`.
 4. Release-only settings checked for the target (`fsdevops-flutter-build/references/platforms.md`, "Release-only differences"): permissions, entitlements and usage strings match what the app uses. A missing one is a release blocker.
-5. Build, package, record artifact paths and sizes; smoke-test the release artifact itself (network call, each permission-gated feature), not only a debug run.
+5. Build, package and release locally by default (also when CI is blocked; never depend on hosted CI alone). Install a test build on the owner's device only when the live server matches the calls it makes; otherwise deploy server and app together, or stop and ask. Record artifact paths and sizes; smoke-test the release artifact itself (network call, each permission-gated feature), not only a debug run.
 6. Publishing, uploading, tagging or pushing needs the user's explicit yes for that action.
 
 ## Targets (`references/targets.md`)

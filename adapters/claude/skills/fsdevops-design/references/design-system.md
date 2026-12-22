@@ -8,10 +8,11 @@ Flutter theming mechanics live in `fsdevops-flutter-build/references/theming.md`
 ## Reuse before building
 | Step | Do | Evidence |
 |---|---|---|
-| 1 | Search `packages/ui` and its Widgetbook catalog for the job (not the look) | search terms and hits |
+| 1 | Search the shared UI package (`packages/ui`), its catalog and existing screens for the job (not the look) | search terms and hits |
 | 2 | Reuse as is | import path |
 | 3 | Adapt: add a parameter or token, never fork a copy | diff in `packages/ui` |
 | 4 | Build new only when 1-3 fail; name the gap | one line in the brief or scratchpad |
+Keep a component inventory (the Widgetbook catalog, or `docs/components.md` without one), update it with each new part, and cite it in the brief.
 Paths owned by a visual builder follow `fsdevops/references/ownership.md`.
 
 ## Tokens
@@ -43,4 +44,4 @@ Pick per screen: single column, list-detail, or multi-pane at each size class; n
 - Catalog use-cases double as screenshot sources for visual QA.
 
 ## Copy
-Labels are verbs; error text says what happened and how to fix it; one term per concept; sentence case unless the product says otherwise; strings through `i18n.md`, with room for longer translations.
+Ease of use comes first. Labels are verbs in Title Case unless the product says otherwise; buttons carry icons; short helpful text sits where it is needed; error text says what happened and how to fix it; one term per concept; strings through `i18n.md`, with room for longer translations.

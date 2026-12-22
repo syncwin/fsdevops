@@ -9,3 +9,17 @@
 - **Rollback:** how to undo (revert commit, migration down step).
 - **Domains touched:**
 - **Done when:** gate green, scenarios pass, reviewer clean.
+- **Build order:** foundations first.
+
+## Evidence
+Rules: `fsdevops/references/factory-workflow.md`, Evidence block.
+
+| Line | Evidence |
+|---|---|
+| Half-built items | |
+| Already built? | |
+| Related feedback | |
+| Decided and open | |
+| Reused parts | |
+| Foundations | |
+| Docs | |

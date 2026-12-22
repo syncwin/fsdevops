@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.8.0] - 2026-12-22
+
+### Added
+- Evidence block and default parallel split (`fsdevops/references/factory-workflow.md`), owner rules and progress % in the router.
+- `fsdevops-plan`: "already built?" first step; evidence rows and build order in both templates; Updates log in the PRD.
+- `fsdevops-security`: idempotency keys, app-only token for owner actions, atomic single-use tokens, secret filter on every capture path.
+
+### Changed
+- Questions are asked until nothing is open, in rounds; a self-review or memory review no longer counts (NOT RUN).
+- Reuse search and component inventory before new widgets; Title Case labels, icons on buttons, help text; critic runs on every UI change.
+- Reviewer reports evidence gaps and duplicates as Important; QA regression check; version and `AGENTS.md` rules in coding standards.
+- Local build and release by default, test builds only against a matching server, cloud resource checks, leftover cleanup with a yes, dependency cost, third-party tool notes in README.
+
 ## [0.7.1] - 2026-12-01
 
 ### Fixed
