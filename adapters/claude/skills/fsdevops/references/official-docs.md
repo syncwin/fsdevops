@@ -27,7 +27,7 @@ Status: canonical paths. "Fetched 3 Nov 2026" marks pages re-read for this versi
 | go_router | https://pub.dev/packages/go_router | Canonical |
 
 ## React web
-"Read 23 Dec 2026" = fetched for this standard. Checked in our sample app on 2026-12-23 (Bun 1.4.3): lazy route splitting, the react-hooks flat preset key, a Material UI build. Unverified: shadcn under the Bun bundler; a Material UI theme reading CSS variables, and its dark scheme under Bun; a Material UI theme reading CSS variables.
+"Read 23 Dec 2026" = fetched for this standard. Checked in our sample app on 2026-12-23 (Bun 1.4.3): lazy route splitting, the react-hooks flat preset key, a Material UI build. Unverified: shadcn under the Bun bundler; a Material UI theme reading CSS variables, and its dark scheme under Bun.
 
 | Topic | Link | Status |
 |---|---|---|
