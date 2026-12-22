@@ -56,7 +56,7 @@ jobs:
 
 Make `security` a required check next to `gate`.
 
-- Public repos: Actions minutes are free; private repos use the plan's monthly minutes (Windows runners cost more per minute, so run the Windows job on main and PRs only).
+- Public repos: Actions minutes are free; private repos use the plan's monthly minutes (Windows runners cost more per minute, so run the Windows job on main and PRs only). Before proposing a new Actions job, check this month's minutes and what current jobs use, prefer a way that spends none, and get a yes.
 - Least privilege: workflow-level `permissions: contents: read`; use `pull_request`, not `pull_request_target`, for untrusted code; never echo secrets or pass them to forks.
 - Never put secrets in the workflow file; use repository secrets and `${{ secrets.NAME }}`.
 - Signing in CI only after the user sets the secrets (`fsdevops-release`).
