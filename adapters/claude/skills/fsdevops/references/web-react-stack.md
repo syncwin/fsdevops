@@ -1,4 +1,4 @@
-# Web / desktop React + TypeScript stack (build standard)
+# Web React + TypeScript stack (build standard)
 
 The single home of React stack choices; `fsdevops-web-build` and `react/` say how to apply them. An existing project's choices win. Flutter behaviour is unchanged. Same base choices as the WordPress admin app stack, minus WordPress specifics.
 

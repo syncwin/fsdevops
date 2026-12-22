@@ -63,7 +63,7 @@ Settings, lint and Prettier rules: `../typescript.md`.
 Match the project first. New apps: components `PascalCase.tsx`, hooks `useThing.ts`, other files and feature folders lowercase with hyphens. One public component per file.
 
 ## Config
-Public values only, as `PUBLIC_*`, read in one `lib/config.ts` that validates them with zod. Commit `.env.example`; never commit real env files.
+Public values only, as `PUBLIC_*`, read in one `lib/config.ts` that validates them with zod. Commit `.env.example`; never commit real env files. Write each variable literally (`process.env.PUBLIC_API_URL`): Bun does not inline `process.env` read indirectly, for example passed as an object (Bun "HTML and static sites", `../official-docs.md`).
 
 ## Vite fallback
 Only when Bun cannot do something the app needs. Write the reason in the PRD decisions first. Vite does not type check either, so the gate is unchanged.

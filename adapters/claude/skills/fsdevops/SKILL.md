@@ -32,16 +32,16 @@ Read top to bottom. A row matches when any trigger phrase appears in the request
 |---|---|---|---|
 | 0 | critique; critic; ux review; usability; visual hierarchy; look consistent | `fsdevops-critic` | `fsdevops-review` |
 | 1 | review; code review; audit; over-engineered; over-engineering; security issues; code quality; tech debt | `fsdevops-review` | (none) |
-| 2 | release; package; publish; installer; msix; app store; play store; version bump; ship it | `fsdevops-release` | (none) |
+| 2 | release; package; publish; deploy; installer; msix; app store; play store; version bump; ship it | `fsdevops-release` | (none) |
 | 3 | toolchain; flutter doctor; visual studio; github actions; ci pipeline; set up ci; android sdk; install flutter | `fsdevops-ci` | (none) |
 | 4 | performance; slow; jank; frame time; startup time; memory leak; app size; profiling; laggy | `fsdevops-performance` | (none) |
 | 5 | spacing; looks better; layout; design tokens; design system; adaptive; responsive; widgetbook; typography; dark mode | `fsdevops-design` | `fsdevops-critic` |
-| 6 | plan; prd; change brief; what would it take; estimate; scope the work; chrome extension; browser extension | `fsdevops-plan` | `fsdevops-web-build`, `fsdevops-desktop-build`, `fsdevops-mobile-build`, `fsdevops-maintain` |
+| 6 | plan; prd; change brief; what would it take; estimate; scope the work; chrome extension; browser extension; react native; next.js; nextjs | `fsdevops-plan` | `fsdevops-web-build`, `fsdevops-desktop-build`, `fsdevops-mobile-build`, `fsdevops-maintain` |
 | 7 | fix; bug; refactor; upgrade; migrate; migration; crash; exception; null error; regression; lint warnings; deprecated | `fsdevops-maintain` | `fsdevops-qa`, `fsdevops-review` |
 | 8 | api; openapi; backend; offline; endpoint; repository; authentication; login flow | `fsdevops-api` | `fsdevops-qa` |
 | 9 | secrets; vulnerability; vulnerabilities; secure storage; encrypt; encryption; permissions; threat model; api keys | `fsdevops-security` | (none) |
 | 10 | react; react router; tanstack query; zustand; tailwind; material ui; web app; web; website; !react native; !next.js; !nextjs | `fsdevops-web-build` | `fsdevops-qa`, `fsdevops-critic`, `fsdevops-review` |
-| 11 | android; ios; iphone; mobile; phone; !react native; !next.js; !nextjs | `fsdevops-mobile-build` | `fsdevops-qa`, `fsdevops-critic`, `fsdevops-review` |
+| 11 | android; ios; iphone; mobile; phone; !windows; !desktop; !macos; !linux; !react native; !next.js; !nextjs | `fsdevops-mobile-build` | `fsdevops-qa`, `fsdevops-critic`, `fsdevops-review` |
 | 12 | new app; build me; scaffold; module; add a feature; new feature; create an app; riverpod; go_router; flutter build; flutter app; desktop; windows; macos; linux; !react native; !next.js; !nextjs | `fsdevops-desktop-build` | `fsdevops-qa`, `fsdevops-critic`, `fsdevops-review` |
 | 13 | qa; gate; run the gate; tests; test coverage; lint; analyze; verify; scenarios | `fsdevops-qa` | `fsdevops-review` |
 

@@ -135,11 +135,11 @@
     },
     {
       "prompt": "how do I set up a React Native project",
-      "expected": "ask"
+      "expected": "fsdevops-plan"
     },
     {
       "prompt": "build me a Next.js app",
-      "expected": "ask"
+      "expected": "fsdevops-plan"
     },
     {
       "prompt": "build me an Android app to track expenses",
@@ -156,6 +156,18 @@
     {
       "prompt": "build me a Chrome extension that saves tabs",
       "expected": "fsdevops-plan"
+    },
+    {
+      "prompt": "build me an app for Windows and Android",
+      "expected": "fsdevops-desktop-build"
+    },
+    {
+      "prompt": "add a new feature for desktop and mobile",
+      "expected": "fsdevops-desktop-build"
+    },
+    {
+      "prompt": "deploy my web app",
+      "expected": "fsdevops-release"
     }
   ]
 }

@@ -8,10 +8,10 @@ description: Use when the user asks directly for web app structure, routing, sta
 The approved PRD is the whole scope; write less by `fsdevops/references/lean-coding.md` and mark `shortcut:` notes. Research first (router's Official first rule; links in `fsdevops/references/official-docs.md`).
 
 ## Tech
-The plan step asks it once per piece of work (`fsdevops-plan`, Questions): React + TypeScript (suggested for new apps) or Flutter. Next.js and server rendering: plan only. React Native: not supported. Browser extensions: coming, plan only.
+Asked by `fsdevops-plan` (Questions). Next.js and server rendering: plan only. React Native: not supported. Browser extensions: coming, plan only.
 
 ## Flutter web
-Follow `fsdevops/references/flutter/architecture.md` (rules, scaffold, features), run `flutter run -d chrome`, hand to `fsdevops-qa`.
+Follow `fsdevops/references/flutter/architecture.md` (rules, scaffold, features). Format changed Dart files (`fsdevops-qa/references/format_dart.md`, required), run `flutter run -d chrome`, then hand to `fsdevops-qa`.
 - `flutter build web --wasm --release` (skwasm with CanvasKit fallback). Expect a multi-MB first load and no real SEO; keep marketing pages separate.
 
 ## React + TypeScript
@@ -19,7 +19,7 @@ Tool choices live in `fsdevops/references/web-react-stack.md`: read it first.
 
 ### New app
 1. Toolchain: `bun --version`, `node --version` (Playwright needs Node). Missing: `fsdevops-ci`; ask before installing.
-2. Styling from the PRD (Tailwind, Material UI or custom CSS). Missing: ask through `fsdevops-plan`. One per app, never mixed.
+2. Take the styling choice from the PRD; missing: ask through `fsdevops-plan` (options: `fsdevops/references/web-react-stack.md`).
 3. In an empty folder follow `fsdevops/references/react/foundations.md`. Install with `bun add`; commit the lockfile.
 4. Documentation standard files (`fsdevops/references/coding-standards.md`): `README.md`, `CHANGELOG.md` at 0.0.1, `docs/` setup, architecture, ops, the `docs/features/` index and `docs/components.md`.
 5. Foundations before features, each tested: tokens, then API client, auth, error boundary and async states, then the test setup.
@@ -41,7 +41,7 @@ Tool choices live in `fsdevops/references/web-react-stack.md`: read it first.
 ## Release-only differences
 | Target | Check | Where |
 |---|---|---|
-| Web | API hosts allow the app origin (CORS); `--base-href` matches the hosting path | server config, build command |
+| Web | API hosts allow the app origin (CORS); the hosting path matches `--base-href` (Flutter) or `publicPath` in the build script (React; under a sub-path also the router's `basename`) | server config, build command |
 
 ## Shared docs (`fsdevops/references/`)
 | File | Read it for |
