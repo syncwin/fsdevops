@@ -13,7 +13,7 @@ An `index.html` with `.js` files, with or without a `package.json` that has no R
 The project's own scripts first. Where there is none:
 - Syntax: `node --check <file>` for each own `.js` file (https://nodejs.org/api/cli.html). It does not notice a missing import; open the page and read the console. An import or export error only because Node read a browser module as CommonJS is NOT RUN, not FAIL.
 - Logic: Node's built-in test runner, `node --test` (https://nodejs.org/api/test.html).
-- Types, optional: `// @ts-check` on the first line of a file makes TypeScript report type errors without converting it (https://www.typescriptlang.org/docs/handbook/intro-to-js-ts.html). Needs an editor with TypeScript, or `tsc --allowJs --checkJs --noEmit --target es2022 --module esnext --moduleResolution bundler --lib es2022,dom <files>`; add `--strict` only when parameters carry JSDoc types.
+- Types, optional: `// @ts-check` on the first line of a file makes TypeScript report type errors without converting it (https://www.typescriptlang.org/docs/handbook/intro-to-js-ts.html). Needs an editor with TypeScript, or `tsc --allowJs --checkJs --noEmit --target es2022 --module esnext --moduleResolution bundler --lib es2022,dom <files>`; TypeScript 6 and later are strict by default: add `--strict false` when parameters have no JSDoc types.
 
 What cannot run is NOT RUN, never a pass.
 
