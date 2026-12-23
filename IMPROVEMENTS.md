@@ -25,3 +25,4 @@ Format: date · idea · source
 - 2026-12-22: enforcement rules (evidence block, already-built check, question rounds, reuse inventory, review and QA checks, security rules, progress %) · done in 0.8.0 · owner
 - 2026-11-04: AGENTS.md model routing as a shipped default (fsdevops part) · done in 0.8.0
 - 2026-11-04: deterministic review, partly: file list from git diff and one narrow lens per pass · done in 0.8.0
+- 2026-12-24: one build skill with platform how-to files, Chrome extensions, existing plain JavaScript web apps - done in 0.10.0 - owner

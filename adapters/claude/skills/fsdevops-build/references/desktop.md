@@ -1,11 +1,6 @@
----
-name: fsdevops-desktop-build
-description: Use when the user asks directly for Flutter desktop questions - Windows, macOS or Linux app structure, state, routing, theming or platform settings. Desktop build skill of Full-Stack DevOps. Creates new desktop apps and adds modules or features, Windows first. Invoked by fsdevops after an approved PRD.
----
+# Desktop
 
-# FSDevOps Desktop Developer
-
-Desktop apps use Flutter. Working rules, defaults and the module registry: `fsdevops/references/flutter/architecture.md` (read first).
+Desktop apps use Flutter: Windows first, also macOS and Linux. Working rules, defaults and the module registry: `fsdevops/references/flutter/architecture.md` (read first).
 
 ## New app
 1. Toolchain: `flutter --version`, `flutter doctor -v`, `flutter devices`. No Windows toolchain: `fsdevops-ci`.
@@ -31,5 +26,3 @@ Follow "New feature or module" in `fsdevops/references/flutter/architecture.md`.
 |---|---|---|
 | macOS | network client (and any other) entitlement in both Debug and Release entitlement files; the sandbox blocks network calls otherwise | `macos/Runner/*.entitlements` |
 | Windows | when packaging as MSIX, declare the capabilities the app uses (for example internetClient) | packaging config |
-
-End with a scratchpad: files, command results, open items.

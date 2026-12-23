@@ -83,11 +83,12 @@
     },
     {
       "prompt": "build me a small Windows desktop app to track habits",
-      "expected": "fsdevops-desktop-build"
+      "expected": "fsdevops-build",
+      "file": "references/desktop.md"
     },
     {
       "prompt": "scaffold the approved app with feed and tasks modules",
-      "expected": "fsdevops-desktop-build"
+      "expected": "fsdevops-build"
     },
     {
       "prompt": "run the gate on my project",
@@ -111,19 +112,20 @@
     },
     {
       "prompt": "build me a React web app for tracking invoices",
-      "expected": "fsdevops-web-build"
+      "expected": "fsdevops-build",
+      "file": "references/web.md"
     },
     {
       "prompt": "add a settings page with React Router and Zustand",
-      "expected": "fsdevops-web-build"
+      "expected": "fsdevops-build"
     },
     {
       "prompt": "set up Tailwind in my TypeScript web app",
-      "expected": "fsdevops-web-build"
+      "expected": "fsdevops-build"
     },
     {
       "prompt": "build me a Flutter web app for my team",
-      "expected": "fsdevops-web-build"
+      "expected": "fsdevops-build"
     },
     {
       "prompt": "fix the crash in my React app",
@@ -143,30 +145,79 @@
     },
     {
       "prompt": "build me an Android app to track expenses",
-      "expected": "fsdevops-mobile-build"
+      "expected": "fsdevops-build",
+      "file": "references/mobile.md"
     },
     {
       "prompt": "add a new feature to my iOS app",
-      "expected": "fsdevops-mobile-build"
+      "expected": "fsdevops-build"
     },
     {
       "prompt": "build me a web app for bookings",
-      "expected": "fsdevops-web-build"
+      "expected": "fsdevops-build"
     },
     {
       "prompt": "build me a Chrome extension that saves tabs",
-      "expected": "fsdevops-plan"
+      "expected": "fsdevops-build",
+      "file": "references/extension.md"
     },
     {
       "prompt": "build me an app for Windows and Android",
-      "expected": "fsdevops-desktop-build"
+      "expected": "fsdevops-build"
     },
     {
       "prompt": "add a new feature for desktop and mobile",
-      "expected": "fsdevops-desktop-build"
+      "expected": "fsdevops-build"
     },
     {
       "prompt": "deploy my web app",
+      "expected": "fsdevops-release"
+    },
+    {
+      "prompt": "plan a browser extension that blocks sites",
+      "expected": "fsdevops-plan"
+    },
+    {
+      "prompt": "add a side panel to my browser extension",
+      "expected": "fsdevops-build",
+      "file": "references/extension.md"
+    },
+    {
+      "prompt": "fix the popup of my Chrome extension",
+      "expected": "fsdevops-maintain"
+    },
+    {
+      "prompt": "move my browser extension from JavaScript to TypeScript",
+      "expected": "fsdevops-maintain"
+    },
+    {
+      "prompt": "publish my extension to the Chrome Web Store",
+      "expected": "fsdevops-release"
+    },
+    {
+      "prompt": "add a search box to my plain JavaScript web app",
+      "expected": "fsdevops-build",
+      "file": "references/web.md"
+    },
+    {
+      "prompt": "fix a bug in my vanilla JavaScript website",
+      "expected": "fsdevops-maintain"
+    },
+    {
+      "prompt": "build me a web and phone app for bookings",
+      "expected": "fsdevops-build",
+      "file": "references/mobile.md"
+    },
+    {
+      "prompt": "Build me a web store for my candle shop",
+      "expected": "fsdevops-build"
+    },
+    {
+      "prompt": "Build me a popup extension that saves links",
+      "expected": "fsdevops-build"
+    },
+    {
+      "prompt": "Submit my extension to the Chrome Web Store",
       "expected": "fsdevops-release"
     }
   ]

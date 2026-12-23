@@ -30,6 +30,9 @@ WEB_LIBS = {
 }
 LOCKFILES = {"bun.lock": "bun", "bun.lockb": "bun", "pnpm-lock.yaml": "pnpm", "yarn.lock": "yarn",
              "package-lock.json": "npm", "npm-shrinkwrap.json": "npm"}
+# A dependency on any of these means the project is not a plain JavaScript web app.
+NOT_PLAIN = {"react", "vue", "svelte", "@angular/core", "preact", "solid-js", "astro", "nuxt", "next",
+             "react-native", "expo", "express", "fastify", "koa", "@nestjs/core", "@hapi/hapi"}
 OTHER_BUNDLERS = {"webpack", "parcel", "rollup", "esbuild", "@rspack/core", "@rsbuild/core", "react-scripts"}
 
 
@@ -74,10 +77,28 @@ def web_files(root):
         yield from (Path(folder, n) for n in names)
 
 
+def plain_facts(root, found, packs):
+    """Facts shared by extension and plain JavaScript projects."""
+    deps_ = set().union(*[package_deps(d) for _, d in packs])
+    return {"package_manager": package_manager(root), "react": "react" in deps_,
+            "typescript": "typescript" in deps_ or any(p.name == "tsconfig.json" for p in found),
+            "tests": sum(1 for p in found if re.search(r"\.(test|spec)\.[cm]?[jt]sx?$", p.name))}
+
+
 def detect_web(root):
-    """(stack, extra facts) from every package.json, or (None, {}) when there is none."""
+    """(stack, extra facts) for extension, React, plain JavaScript or other web projects, else (None, {})."""
     found = list(web_files(root))
     packs = [(p, package_json(p)) for p in sorted(found) if p.name == "package.json"]
+    manifests = sorted((p for p in found if p.name == "manifest.json" and "manifest_version" in package_json(p)),
+                       key=lambda p: (len(p.parts), str(p)))
+    if manifests:
+        version = package_json(manifests[0])["manifest_version"]
+        facts = plain_facts(root, found, packs)
+        facts.update(manifest=manifests[0].relative_to(root).as_posix(), manifest_version=version)
+        return ("extension" if version == 3 else "extension (Manifest V2: not supported)"), facts
+    if (any(p.name == "index.html" for p in found) and any(p.suffix == ".js" for p in found)
+            and not any(package_deps(d) & NOT_PLAIN for _, d in packs)):
+        return "javascript", plain_facts(root, found, packs)
     if not packs:
         return None, {}
     every = [package_deps(d) for _, d in packs]
@@ -139,7 +160,7 @@ def detect(root):
         out["libraries"] = {k: sorted(all_deps.intersection(v)) for k, v in LIBS.items()}
     web_stack, facts = detect_web(root)
     # Flutter wins; a Dart package stays Dart unless the folder is a React app.
-    if web_stack and out["stack"] != "flutter" and (web_stack == "react" or not files):
+    if web_stack and out["stack"] != "flutter" and (web_stack in ("react", "extension") or not files):
         out["stack"] = web_stack
         out.update(facts)
     elif files:
@@ -151,7 +172,7 @@ def detect(root):
     if any(root.rglob(".nowa")):
         out["builder"] = "nowa (visual builder: follow ownership rules)"
     out["ownership_file"] = (root / ".claude" / "ownership.md").exists()
-    if out["stack"] != "react":
+    if out["stack"] in ("flutter", "dart", "unknown", "empty"):
         out["tests"] = sum(1 for p in root.rglob("*_test.dart") if not SKIP.intersection(p.parts))
     return out
 

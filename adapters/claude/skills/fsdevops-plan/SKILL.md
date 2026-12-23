@@ -3,7 +3,7 @@ name: fsdevops-plan
 description: Use when the user asks directly for "plan this app", "write a PRD" or "what would this change touch". Planning stage of Full-Stack DevOps. Detects the project (stack, workspace, packages, targets, state and routing libraries, builder-owned paths), asks everything still open in question boxes, researches official docs, and writes a PRD for new apps and features or a change brief for updates, ending in the single approval gate before any code is written. Invoked by fsdevops first.
 ---
 
-# FSDevOps Architect
+# FSDevOps Plan
 
 ## 1. Already built?
 Before planning anything, search the code, merged PRs, branches and the queue and backlog files (compare them with the code; they can be stale). Report what exists, what is half-built and where you looked. Finish a half-built item before new work.
@@ -14,7 +14,7 @@ Follow the recipe `references/detect_project.md` on `<dir>` (Read, Glob, Grep). 
 
 ## 3. Questions
 List what is already decided, each with its source. Ask everything still open that the user alone knows, in question boxes, with your default filled in; never assume. Usually up to five; a large feature may need more, in rounds. Typical:
-- Tech: ask once per piece of work, here, before any code, with the detected current tech as the suggested default (not again before each small edit). Never switch or assume silently. New web: React + TypeScript (suggested) or Flutter. Desktop and mobile: Flutter.
+- Tech, new project only: ask here, before any code. New web: React + TypeScript (suggested) or Flutter. Desktop and mobile: Flutter. New extension: TypeScript suggested. An existing project keeps its technology without a question; ask only when the user wants a switch or a review finds a serious problem. Never switch silently.
 - App name and a short code prefix for packages (propose candidates from the name).
 - Targets and order (default: Windows desktop first, then Android, iOS, web).
 - Backend: existing API/OpenAPI spec, or none yet (mock repositories).
@@ -32,6 +32,7 @@ Apply the router's Official first rule and cite the source for each choice. Link
 - Update, DevOps, release: `references/change-brief-template.md`.
 - Fill the evidence rows and put foundations first in the build order.
 - Name the domains it touches so the router loads only those role skills.
+- Each brief names the stage skills that will run and the lean ladder.
 - New app with a builder: include `.claude/ownership.md` in the file list.
 
 ## 6. Approval gate

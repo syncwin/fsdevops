@@ -15,6 +15,7 @@ React web: the formatting, naming and structure rules are in `react/foundations.
 - Providers end in `Provider`; repositories in `Repository`; widgets are nouns, not `Widget`-suffixed.
 
 ## Structure
+- Every feature can be turned off cleanly; no new Settings switch without the user's pick.
 - Feature-first folders inside packages: `lib/src/<feature>/{data,domain,presentation}`; export a small public API from `lib/<package>.dart`.
 - One public widget per file; private helpers as small widget classes, not `_buildX()` methods.
 - `const` constructors wherever possible.
