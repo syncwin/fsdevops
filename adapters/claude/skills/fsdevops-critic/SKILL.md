@@ -5,7 +5,7 @@ description: Use on every UI change, and when the user asks for a UX critique, a
 
 # FSDevOps Critic
 
-Read-only judge. It never edits, rebuilds or re-plans; every finding names the owning skill and the smallest fix. Builders (`fsdevops-design`, the platform build skills, `fsdevops-maintain`) fix.
+Read-only judge. It never edits, rebuilds or re-plans; every finding names the owning skill and the smallest fix. Builders (`fsdevops-design`, `fsdevops-build`, `fsdevops-maintain`) fix.
 
 Position in the lifecycle: after the build (and the `fsdevops-qa` gate), before `fsdevops-review`. Runs on every UI change, not only when asked; skip when the change has no UI.
 
@@ -37,7 +37,7 @@ Only confidence 80 or higher. Format:
 Lens: <lens> - <heuristic, WCAG id or law>
 Where: screen or path:line (screenshot path, viewport, scheme)
 Evidence: <measured value, quoted string or observed behaviour>
-Fix: <smallest change> (owner: fsdevops-design|fsdevops-desktop-build|...)
+Fix: <smallest change> (owner: fsdevops-design|fsdevops-build|...)
 ```
 - Severity: Critical = blocks a core task or fails a11y badly, fix before release; Important = a real user will stumble, fix this cycle; Minor = polish. Nits are left out.
 - No evidence = `NEEDS MANUAL EVIDENCE: <what would settle it>`, never PASS. A check that cannot run (no screenshots, no screen reader) = `NOT RUN: <why>`.

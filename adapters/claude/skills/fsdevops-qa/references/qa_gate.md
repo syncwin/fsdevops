@@ -1,6 +1,6 @@
-# Recipe: mechanical QA gate (Flutter, Dart and React web)
+# Recipe: mechanical QA gate (Flutter, Dart, web and extensions)
 
-Flutter and Dart: everything up to "Web gate". React web (stack `react` in `fsdevops-plan/references/detect_project.md`): the "Web gate" section only. Flutter wins when both exist.
+Flutter and Dart: everything up to "Web gate". By the stack from `fsdevops-plan/references/detect_project.md`: `react`: "Web gate"; `javascript`: "JavaScript gate"; `extension`: the web gate (JavaScript gate without React or TypeScript) plus "Extension checks". Flutter wins when both exist.
 
 Do these steps with Bash and the Dart MCP server (`analyze_files`, `pub`, tests) when connected. Run at the workspace root (the folder with the root `pubspec.yaml`). Report a table: `Step | Result | Detail`, with the Flutter version line on top. Every step is PASS, FAIL or NOT RUN; NOT RUN is never a pass.
 
@@ -49,3 +49,24 @@ In this order:
 PASS is exit 0; any other exit is FAIL (show the last 5 lines). Then, last, `docs`: follow `docs_gate.md`, reported as in the Flutter `docs` step.
 
 Overall: FAIL if any step FAILs. List NOT RUN steps in the verdict; never fix while gating.
+
+## JavaScript gate
+Same table and rules as the web gate, run even without `package.json`. Project scripts first; without a script:
+
+| Step | Without a project script |
+|---|---|
+| syntax (first, always) | `node --check <file>` for each own `.js`, `.mjs`, `.cjs` file (skip `node_modules`, `build`, `dist`, `*.min.js`). Node missing, or an import or export error only because a browser module was read as CommonJS: NOT RUN |
+| unit | `node --test` when test files exist (`*.test.js`, `*-test.js`, `*_test.js`, `test-*.js`, `test.js`, a `test/` folder; `.mjs`, `.cjs` too); else NOT RUN |
+| format, lint, types, build, e2e, axe | NOT RUN |
+
+No bundle size step without a `size` script.
+
+## Extension checks
+Package folder: `dist/` when it has `manifest.json`, else the manifest's folder. A `build` script with no built `dist/`: package contents is NOT RUN.
+
+| Step | FAIL when |
+|---|---|
+| manifest | invalid JSON, `manifest_version` is not 3, or `name` or `version` is missing. List `permissions` and `host_permissions` in the detail; each needs a written reason in the brief |
+| package contents | a file the manifest names (service worker, content scripts, popup, options, side panel) is missing; a `.env*` (except `.env.example`), `.pem` or `.key` file is inside; `node_modules` or `.git` is inside `dist/`; an HTML page loads a script from `http(s):` |
+
+End to end is the project's `e2e` script (loads the built package); none: NOT RUN.

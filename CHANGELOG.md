@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.10.0] - 2026-12-24
+
+### Added
+- Chrome extensions (Manifest V3): build how-to with JavaScript to TypeScript moving, detection, manifest and package checks, Chrome Web Store release, security points.
+- Existing plain JavaScript web apps: `references/javascript.md`, detection, JavaScript gate, release.
+
+### Changed
+- One build skill, `fsdevops-build`, with a how-to file per platform (web, desktop, mobile, extension). "chrome extension" and "browser extension" now route to it.
+- An existing project keeps its technology without a question; only new projects are asked.
+- Progress counts what is built, with the later states and the time goal shown apart; dependent work waits for a released foundation; features can be turned off cleanly.
+- Briefs name the stage skills and the lean ladder; review checks decided rules and related files together; commands for the user are complete and name the shell; new worktrees may copy build caches.
+- Skill titles are the skill names in words (for example "FSDevOps Plan").
+
+### Removed
+- Renamed: `fsdevops-web-build`, `fsdevops-desktop-build` and `fsdevops-mobile-build` are gone; use `fsdevops-build`.
+
 ## [0.9.0] - 2026-12-23
 
 ### Added

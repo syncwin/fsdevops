@@ -1,8 +1,8 @@
 # fsdevops agent guide
 
-Full-Stack DevOps Claude plugin: app lifecycle (plan, build, update, verify, review, release), Flutter first, plus React + TypeScript web apps.
+Full-Stack DevOps Claude plugin: app lifecycle (plan, build, update, verify, review, release), Flutter first, plus React + TypeScript web apps, Chrome extensions and existing plain JavaScript web apps.
 
-**Structure:** `adapters/claude/` is the shipped plugin (text only: `.claude-plugin/plugin.json`, `.mcp.json`, `skills/fsdevops*` router + 14 skills with recipes in `references/`, `agents/fsdevops-code-review.md`, `evals/` (trigger evals and `router/cases.json`), `prompts/`, README, CHANGELOG, LICENSE); `dev/` holds maintainer-only Python and the old hook (never shipped); `docs/`, `.claude-plugin/marketplace.json` (source `./adapters/claude`). `main` is the only branch.
+**Structure:** `adapters/claude/` is the shipped plugin (text only: `.claude-plugin/plugin.json`, `.mcp.json`, `skills/fsdevops*` router + 12 skills with recipes in `references/`, `agents/fsdevops-code-review.md`, `evals/` (trigger evals and `router/cases.json`), `prompts/`, README, CHANGELOG, LICENSE); `dev/` holds maintainer-only Python and the old hook (never shipped); `docs/`, `.claude-plugin/marketplace.json` (source `./adapters/claude`). `main` is the only branch.
 
 ## Commands
 - Strict validation (must pass): `python <aiaddon>/dev/aiaddon-review/scripts/validate_extension.py adapters/claude --strict --target directory --require-meta author,company`
@@ -32,7 +32,7 @@ Full-Stack DevOps Claude plugin: app lifecycle (plan, build, update, verify, rev
 - Skill and plugin names start with `fsdevops`. Lean and coding rules live once in `adapters/claude/skills/fsdevops/references/` (`lean-coding.md`, `coding-standards.md`).
 
 ## Model routing
-Opus plans, decides, writes self-contained briefs with a report word limit, and reviews every result. Haiku for search, reading and mechanical edits. Sonnet for coding, tests and multi-step work. Do 1-2 tool calls inline.
+The strongest model plans, decides, writes self-contained briefs with a report word limit, and reviews every result. A small model does search, reading and mechanical edits; a mid-size model does coding, tests and multi-step work. Do 1-2 tool calls inline.
 
 ## Docs
 README.md, CONTRIBUTING.md, CHANGELOG.md, docs/trademarks.md; ideas and feedback in `IMPROVEMENTS.md`.

@@ -1,14 +1,6 @@
----
-name: fsdevops-web-build
-description: Use when the user asks directly for web app structure, routing, state, forms, styling or testing questions - React + TypeScript or Flutter web. Web build skill of Full-Stack DevOps. Creates new web apps and adds modules or features. Invoked by fsdevops after an approved PRD. Not for Next.js, React Native or browser extensions.
----
+# Web
 
-# FSDevOps Web Developer
-
-The approved PRD is the whole scope; write less by `fsdevops/references/lean-coding.md` and mark `shortcut:` notes. Research first (router's Official first rule; links in `fsdevops/references/official-docs.md`).
-
-## Tech
-Asked by `fsdevops-plan` (Questions). Next.js and server rendering: plan only. React Native: not supported. Browser extensions: coming, plan only.
+Flutter web, or React + TypeScript. An existing plain JavaScript app: `fsdevops/references/javascript.md`.
 
 ## Flutter web
 Follow `fsdevops/references/flutter/architecture.md` (rules, scaffold, features). Format changed Dart files (`fsdevops-qa/references/format_dart.md`, required), run `flutter run -d chrome`, then hand to `fsdevops-qa`.
@@ -18,7 +10,7 @@ Follow `fsdevops/references/flutter/architecture.md` (rules, scaffold, features)
 Tool choices live in `fsdevops/references/web-react-stack.md`: read it first.
 
 ### New app
-1. Toolchain: `bun --version`, `node --version` (Playwright needs Node). Missing: `fsdevops-ci`; ask before installing.
+1. Toolchain: `bun --version`, `node --version` (Playwright needs Node).
 2. Take the styling choice from the PRD; missing: ask through `fsdevops-plan` (options: `fsdevops/references/web-react-stack.md`).
 3. In an empty folder follow `fsdevops/references/react/foundations.md`. Install with `bun add`; commit the lockfile.
 4. Documentation standard files (`fsdevops/references/coding-standards.md`): `README.md`, `CHANGELOG.md` at 0.0.1, `docs/` setup, architecture, ops, the `docs/features/` index and `docs/components.md`.
@@ -51,5 +43,3 @@ Tool choices live in `fsdevops/references/web-react-stack.md`: read it first.
 | `react/data.md` | API, auth, server and client state, forms, errors, offline |
 | `react/testing.md` | Unit, component, end-to-end and axe tests, size check |
 | `typescript.md` | Strict settings, lint, moving from JavaScript |
-
-Finish with a scratchpad: platform, tech, what changed, check results, open items.

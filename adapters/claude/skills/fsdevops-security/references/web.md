@@ -26,3 +26,6 @@ Accept only relative or listed return addresses. Outside links opened in a new t
 
 ## Dependency audit
 `bun audit` before release and in CI; licence and health checks per `dependencies.md`. Not run: NOT RUN, named. Third-party scripts need a reason and, where possible, an integrity hash.
+
+## Browser extensions
+Hard rules, permissions, messaging and storage: `fsdevops-build/references/extension.md`. The review lens checks each permission against a written reason, message validation, no remote code or secrets in the built package, and restricted `externally_connectable` and `web_accessible_resources`. The header, cookie and CORS sections apply only to the backend an extension calls.

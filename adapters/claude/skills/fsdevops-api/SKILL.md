@@ -1,9 +1,9 @@
 ---
 name: fsdevops-api
-description: Use when the user asks directly for API, models, offline or sync questions. Data role skill of Full-Stack DevOps for Flutter and React web. Builds the API client (typed from an OpenAPI spec or hand-written), models, repositories, auth token handling, error mapping, retries, offline cache with an outbox write queue, and sync conflict rules. Loaded by the build skills when a plan touches data or a backend.
+description: Use when the user asks directly for API, models, offline or sync questions. Data role skill of Full-Stack DevOps for Flutter and React web. Builds the API client (typed from an OpenAPI spec or hand-written), models, repositories, auth token handling, error mapping, retries, offline cache with an outbox write queue, and sync conflict rules. Loaded by the build stage when a plan touches data or a backend.
 ---
 
-# FSDevOps API Developer
+# FSDevOps API
 
 ## Client
 React web: client and auth setup are in `fsdevops/references/react/data.md`; the rules below apply, the Dart libraries do not.

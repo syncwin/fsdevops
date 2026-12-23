@@ -1,9 +1,9 @@
 ---
 name: fsdevops-qa
-description: Use when the user asks directly to audit any Flutter or React web project. Verification stage of Full-Stack DevOps. Runs the mechanical gate for Flutter and Dart projects (dart format, dart fix dry run, flutter analyze, flutter test, codegen check, a release build for the current target) and for React web (format, lint, types, unit, build, bundle size, end-to-end, axe), the scope check against the approved brief, scenario tests and the shortcut-marker list. Reports PASS, FAIL or NOT RUN and never implies a skipped check passed. Invoked by fsdevops after a build and before delivery.
+description: Use when the user asks directly to audit any Flutter, web or Chrome extension project. Verification stage of Full-Stack DevOps. Runs the mechanical gate for Flutter and Dart projects (dart format, dart fix dry run, flutter analyze, flutter test, codegen check, a release build for the current target) and for React web (format, lint, types, unit, build, bundle size, end-to-end, axe), the scope check against the approved brief, scenario tests and the shortcut-marker list. Reports PASS, FAIL or NOT RUN and never implies a skipped check passed. Invoked by fsdevops after a build and before delivery.
 ---
 
-# FSDevOps QA Engineer
+# FSDevOps QA
 
 Verify; do not fix while gating. Report first, then fix in the router's fix loop.
 
@@ -13,6 +13,8 @@ Follow the recipe `references/qa_gate.md` (inputs: dir, target `windows|apk|appb
 **Reporting:** every step is PASS, FAIL or NOT RUN, with tool versions. NOT RUN (no SDK, no Visual Studio, iOS on Windows) is never a pass and never "clean"; name the command that would run it.
 
 **React web:** follow the web section of `references/qa_gate.md` instead of the Flutter commands above and in sections 3b and 4: screenshots and real clicks at desktop and 360 px; before release, gate and docs gate green, version bumped, `bun audit`, secret scan of the repo and `dist/`, release settings in `fsdevops-release/references/targets.md`.
+
+**Plain JavaScript and extensions:** the "JavaScript gate" and "Extension checks" sections of `references/qa_gate.md`.
 
 ## 1b. Documentation gate
 Follow the recipe `references/docs_gate.md` (inputs: dir, optional base ref, static-only option). Standard: `fsdevops/references/coding-standards.md` ("Documentation standard"). FAILS when `README.md` or `docs/{setup,architecture,ops}.md` is missing, `CHANGELOG.md` is not Keep a Changelog 1.1.0 (needs `## [Unreleased]`, six categories only), `docs/features/` index and files disagree or break the template, or code under `lib/` or `src/` changed against the base (default `origin/main`, then `main`) without a new `[Unreleased]` line or without a changed `docs/features/<slug>.md` for the touched feature (a new `### Changed` or `docs: none` line under `[Unreleased]` waives the feature-file part for refactors). Without git or a base the diff checks are NOT RUN (never a pass). The QA gate runs it as the `docs` step.
@@ -29,7 +31,7 @@ Regression check: approved behaviours still work before release; a change to an 
 Shoot the changed screens at phone and desktop size and look at them (`fsdevops-design/references/visual-qa.md`, "Shoot, fix, re-shoot"). Overflow, clipping or a broken layout is FAIL with the image path; no images is NOT RUN. QA reports; the fix and re-shoot run in the router's fix loop.
 
 ## 4. Pre-release
-Before `fsdevops-release`: gate green on the release target, version bumped, `[Unreleased]` moved into the version in `CHANGELOG.md`, docs gate green, release-only platform settings checked (the "Release-only differences" table of the platform build skill: permissions in the main Android manifest, iOS usage strings, macOS entitlements, MSIX capabilities, web CORS and base href; FAIL when a used permission is missing), no debug flags, no `print`, secret scan and dependency audit run (NOT RUN if the tool is missing).
+Before `fsdevops-release`: gate green on the release target, version bumped, `[Unreleased]` moved into the version in `CHANGELOG.md`, docs gate green, release-only platform settings checked (the "Release-only differences" table of the platform how-to in `fsdevops-build/references/`: permissions in the main Android manifest, iOS usage strings, macOS entitlements, MSIX capabilities, web CORS and base href; FAIL when a used permission is missing), no debug flags, no `print`, secret scan and dependency audit run (NOT RUN if the tool is missing).
 
 Agent-built change: the tests named in the issue must exist and pass before the merge gate (`${CLAUDE_PLUGIN_ROOT}/skills/fsdevops/references/factory-workflow.md`).
 

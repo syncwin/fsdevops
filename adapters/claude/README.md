@@ -1,6 +1,6 @@
 # Full-Stack DevOps (Claude plugin)
 
-Plans, builds, updates, verifies, reviews and releases apps, Flutter first (Windows desktop, then Android, iOS and web), plus React + TypeScript web apps. It works in Claude Code, Cowork and the desktop app.
+Plans, builds, updates, verifies, reviews and releases apps, Flutter first (Windows desktop, then Android, iOS and web), plus React + TypeScript web apps, Chrome extensions and existing plain JavaScript web apps. It works in Claude Code, Cowork and the desktop app.
 
 ## Install
 
@@ -9,7 +9,9 @@ Plans, builds, updates, verifies, reviews and releases apps, Flutter first (Wind
 /plugin install fsdevops@syncwin-fsdevops
 ```
 
-**Renamed in 0.9.0:** `fsdevops-flutter-build` is now `fsdevops-desktop-build`, `fsdevops-mobile-build` and `fsdevops-web-build`. "flutter build" requests are routed to the right one.
+**Renamed in 0.10.0:** `fsdevops-web-build`, `fsdevops-desktop-build` and `fsdevops-mobile-build` are now one skill, `fsdevops-build`, with a how-to file per platform.
+
+**If the plugin does not appear:** reinstall the latest release and restart Claude. If a skill still does not load, Claude should say so instead of imitating it; the cause is unknown.
 
 ## Use
 
@@ -29,6 +31,6 @@ The Dart and Flutter MCP server is declared in `.mcp.json` (`dart mcp-server`, r
 
 ## Skills
 
-`fsdevops` (router), `fsdevops-plan`, `fsdevops-web-build`, `fsdevops-desktop-build`, `fsdevops-mobile-build`, `fsdevops-maintain`, `fsdevops-qa`, `fsdevops-critic`, `fsdevops-review`, `fsdevops-design`, `fsdevops-api`, `fsdevops-security`, `fsdevops-performance`, `fsdevops-ci`, `fsdevops-release`; agent `fsdevops-code-review` (read-only reviewer).
+`fsdevops` (router), `fsdevops-plan`, `fsdevops-build`, `fsdevops-maintain`, `fsdevops-qa`, `fsdevops-critic`, `fsdevops-review`, `fsdevops-design`, `fsdevops-api`, `fsdevops-security`, `fsdevops-performance`, `fsdevops-ci`, `fsdevops-release`; agent `fsdevops-code-review` (read-only reviewer).
 
 See the root README for install and layout. Contact: see the author entry in `.claude-plugin/plugin.json`.

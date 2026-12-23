@@ -3,7 +3,7 @@ name: fsdevops-ci
 description: Use when the user asks about setup, "flutter doctor" problems, flavors or CI. DevOps role skill of Full-Stack DevOps. Sets up and checks the toolchain (Flutter SDK, Visual Studio C++ workload for Windows desktop, Android SDK and a physical device, Dart MCP server), flavors and per-environment config, and GitHub Actions CI that runs the same gate as fsdevops-qa.
 ---
 
-# FSDevOps CI Engineer
+# FSDevOps CI
 
 ## Toolchain (Windows first)
 React web: check `bun --version` and `node --version` (Playwright), install with `bun ci`, and run the web gate and `bun audit` in CI; the Flutter items below do not apply.
@@ -25,5 +25,7 @@ GitHub Actions running the same gate. It never replaces local build and release 
 - Use signed-in command-line tools first.
 - Confirm new resource names with the user before creating them.
 - Before deleting a cloud service, check its domains, routes and the apps that use it.
+
+Commands for the user follow `fsdevops-release`, "Every release", step 7.
 
 Finish with a scratchpad: toolchain table, config, CI status.

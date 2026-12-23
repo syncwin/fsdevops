@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
-"""Mechanical QA gate for Flutter/Dart and React projects. Standard library only.
+"""Mechanical QA gate for Flutter/Dart, web and Chrome extension projects. Standard library only.
 
 Usage: python qa_gate.py <dir> [--target windows|apk|appbundle|web|ios|none] [--fix]
 Prints a PASS / FAIL / NOT RUN table. Exit code 1 if any step FAILs.
 The "docs" step runs docs_gate.py (documentation standard); it needs a git checkout with a base branch for its diff checks.
 React projects (package.json, no Flutter) run the project's own scripts: format:check, lint, typecheck, test,
 build, size, e2e, a11y. A missing script or tool is NOT RUN. --target only matters as "none" (no build).
+Plain JavaScript also gets node --check (and node --test without a test script); extensions get manifest and
+package contents checks.
 """
 import argparse
 import platform
+import re
 import shutil
 import subprocess
 import sys
@@ -51,7 +54,79 @@ def missing_tool(code, out):
                                                      for l in out))
 
 
-def web_gate(root, target, fix):
+NODE_TEST = re.compile(r"(^|/)(test/.*|test|test-[^/]*|[^/]*[._-]test)\.[cm]?js$")
+MODULE_ERRORS = ("Cannot use import statement outside a module", "Unexpected token 'export'")
+
+
+def js_files(root):
+    return [p for p in detect_project.web_files(root) if p.suffix in (".js", ".mjs", ".cjs")
+            and not p.name.endswith(".min.js")]
+
+
+def syntax_step(root):
+    files = js_files(root)
+    if not files or not shutil.which("node"):
+        return ("syntax", "NOT RUN", "node not on PATH" if files else "no .js files")
+    skipped = []
+    for p in files:
+        code, out = run(["node", "--check", str(p)], root)
+        if code:
+            if not any(e in line for line in out for e in MODULE_ERRORS):
+                return ("syntax", "FAIL", f"{p.name}: " + " | ".join(out[-5:]))
+            skipped.append(p.name)
+    if skipped:
+        return ("syntax", "NOT RUN", "read as CommonJS: " + ", ".join(skipped[:3]))
+    return ("syntax", "PASS", "")
+
+
+def node_test_step(root):
+    if not any(NODE_TEST.search(p.relative_to(root).as_posix()) for p in js_files(root)):
+        return ("unit", "NOT RUN", "no test script and no test files")
+    if not shutil.which("node"):
+        return ("unit", "NOT RUN", "node not on PATH")
+    code, out = run(["node", "--test"], root)
+    return ("unit", "PASS" if code == 0 else "FAIL", "" if code == 0 else " | ".join(out[-5:]))
+
+
+def manifest_files(m):
+    """Package paths the manifest names."""
+    named = [m.get("background", {}).get("service_worker"), m.get("action", {}).get("default_popup"),
+             m.get("options_page"), m.get("options_ui", {}).get("page"), m.get("side_panel", {}).get("default_path")]
+    for script in m.get("content_scripts", []):
+        named += script.get("js", []) + script.get("css", [])
+    return [n.split("?")[0].split("#")[0].lstrip("/") for n in named if n]
+
+
+def extension_steps(root, manifest_path, has_build):
+    source = root / manifest_path
+    built = (root / "dist" / "manifest.json").is_file()
+    folder = root / "dist" if built else source.parent
+    m = detect_project.package_json(folder / "manifest.json")
+    bad = [k for k in ("name", "version") if not m.get(k)]
+    if m.get("manifest_version") != 3:
+        bad.append("manifest_version 3")
+    perms = m.get("permissions", []) + m.get("host_permissions", [])
+    steps = [("manifest", "FAIL", "missing or invalid: " + ", ".join(bad)) if bad else
+             ("manifest", "PASS", "permissions: " + (", ".join(map(str, perms)) or "none"))]
+    if has_build and not built:
+        return steps + [("package", "NOT RUN", "needs a built dist/")]
+    problems = [f"missing {n}" for n in manifest_files(m) if not (folder / n).is_file()]
+    for p in folder.rglob("*"):
+        parts = p.relative_to(folder).parts
+        if built and (p.name in ("node_modules", ".git")):
+            problems.append(f"{p.name} inside dist")
+        if {"node_modules", ".git"}.intersection(parts):
+            continue
+        if p.is_file() and (p.name.startswith(".env") and p.name != ".env.example" or p.suffix in (".pem", ".key")):
+            problems.append(f"secret file {p.name}")
+        if p.suffix == ".html" and p.is_file() and re.search(
+                r"<script[^>]+src=[\"']?(https?:)?//", p.read_text(encoding="utf-8", errors="ignore"), re.I):
+            problems.append(f"remote script in {p.name}")
+    steps.append(("package", "FAIL" if problems else "PASS", " | ".join(problems[:3])))
+    return steps
+
+
+def web_gate(root, target, fix, facts):
     scripts = detect_project.package_json(root / "package.json").get("scripts")
     scripts = scripts if isinstance(scripts, dict) else {}
     pm = detect_project.package_manager(root) or "npm"
@@ -63,8 +138,16 @@ def web_gate(root, target, fix):
     if fix:
         results.append(("fix", "NOT RUN", "--fix is Flutter only; run the project's own fix scripts"))
     built = False
+    stack = facts["stack"]
+    plain = stack == "javascript" or (stack == "extension" and not facts["react"] and not facts["typescript"])
+    if plain:
+        results.append(syntax_step(root))
     for step, script in WEB_STEPS:
-        if script not in scripts:
+        if plain and step == "unit" and script not in scripts:
+            results.append(node_test_step(root))
+        elif plain and step == "bundle size" and script not in scripts:
+            continue
+        elif script not in scripts:
             results.append((step, "NOT RUN", f"no '{script}' script in package.json"))
         elif not have:
             results.append((step, "NOT RUN", f"{pm} not on PATH"))
@@ -77,6 +160,8 @@ def web_gate(root, target, fix):
             res = "NOT RUN" if missing_tool(code, out) else "PASS" if code == 0 else "FAIL"
             built = built or (step == "build" and res == "PASS")
             results.append((step, res, "" if res == "PASS" else " | ".join(out[-5:])))
+    if stack == "extension":
+        results += extension_steps(root, facts["manifest"], "build" in scripts)
     results.append(docs_step(root))
     return report(results, ver)
 
@@ -88,8 +173,9 @@ def main():
     ap.add_argument("--fix", action="store_true")
     a = ap.parse_args()
     root = Path(a.dir).resolve()
-    if (root / "package.json").exists() and detect_project.detect(root)["stack"] == "react":
-        return web_gate(root, a.target, a.fix)
+    facts = detect_project.detect(root) if root.is_dir() else {}
+    if facts.get("stack") in ("react", "javascript", "extension"):
+        return web_gate(root, a.target, a.fix, facts)
     if not (root / "pubspec.yaml").exists():
         sys.exit(f"No pubspec.yaml in {root}")
     results = []

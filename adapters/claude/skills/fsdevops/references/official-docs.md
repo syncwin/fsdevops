@@ -52,3 +52,14 @@ Status: canonical paths. "Fetched 3 Nov 2026" marks pages re-read for this versi
 | CSP, CORS | https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP, https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS | Read 23 Dec 2026 |
 | Reflow (320 px), Core Web Vitals | https://www.w3.org/WAI/WCAG22/Understanding/reflow.html, https://web.dev/articles/vitals | Read 23 Dec 2026 |
 | Cloudflare Pages | https://developers.cloudflare.com/pages/configuration/serving-pages/, https://developers.cloudflare.com/pages/configuration/headers/, https://developers.cloudflare.com/pages/configuration/rollbacks/, https://developers.cloudflare.com/pages/configuration/preview-deployments/ | Read 23 Dec 2026 |
+
+## Browser extensions and plain JavaScript
+The pages each rule rests on are cited in `fsdevops-build/references/extension.md` and `javascript.md`.
+
+| Topic | Link | Status |
+|---|---|---|
+| Chrome extensions | https://developer.chrome.com/docs/extensions | Read 23 Dec 2026 |
+| Chrome Web Store: publish, update, policies | https://developer.chrome.com/docs/webstore/publish, https://developer.chrome.com/docs/webstore/update, https://developer.chrome.com/docs/webstore/program-policies/policies | Read 23 Dec 2026 |
+| Extension end-to-end tests (Playwright) | https://playwright.dev/docs/chrome-extensions | Read 23 Dec 2026 |
+| Type checking JavaScript files | https://www.typescriptlang.org/docs/handbook/intro-to-js-ts.html | Read 24 Dec 2026 |
+| Node test runner, `node --check` | https://nodejs.org/api/test.html, https://nodejs.org/api/cli.html | Canonical |

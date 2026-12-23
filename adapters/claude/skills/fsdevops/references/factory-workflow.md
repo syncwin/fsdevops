@@ -22,7 +22,7 @@ Applies to every change, with or without the loop above.
 | Related feedback | earlier requests merged into this one, or "none" |
 | Decided and open | decisions with their source; open questions asked and answered (never assumed) |
 | Reused parts | `file:line` of each shared part reused, or the new shared part and its home |
-| Foundations | what this depends on, each one finished and tested, or "none" |
+| Foundations | what this depends on, each one finished, tested and released, or "none"; until then the dependent work does not start |
 | Docs | AGENTS.md, PRD and architecture doc read; result checked against them; what was updated |
 | Mockups | UI work: asked, the answer, the chosen option (link or file); else `no UI change` or `fix restores approved look` |
 | QA | each check PASS, FAIL or NOT RUN |
@@ -38,5 +38,6 @@ Applies to every change, with or without the loop above.
 ## Parallel work
 
 - Default split: Agent 1 bugs, Agent 2 small, half-built and pending items, Agent 3 one major item. Own branch and worktree each, cut from the latest `origin/main`, no shared files, at most three at once, merged and checked together.
+- A new worktree may copy warm build caches from the main checkout; caches only, never secrets or `.env` files.
 - Before starting them, ask the user once in a question box: agents in this chat (default) or separate sessions.
 - When a version only waits for the user's test or release, the next version starts on its own branch; the waiting version takes only its own fixes.

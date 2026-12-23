@@ -3,7 +3,7 @@ name: fsdevops-performance
 description: Use when the user asks directly for jank, slow startup, large builds or memory questions. Performance role skill of Full-Stack DevOps for Flutter and React web. Sets and checks budgets for frame time, startup, memory, list scrolling, image use, app size and web first load, and profiles with DevTools in profile mode. Loaded when a plan lists performance or a reviewer flags it.
 ---
 
-# FSDevOps Performance Engineer
+# FSDevOps Performance
 
 ## Budgets (house defaults; the PRD may tighten)
 React web: budget Core Web Vitals (LCP 2.5 s, INP 200 ms, CLS 0.1) and the compressed bundle size in the PRD; split by route (`fsdevops/references/react/foundations.md`); measure the production build with browser tools. The Flutter lines below do not apply.

@@ -1,11 +1,6 @@
----
-name: fsdevops-mobile-build
-description: Use when the user asks directly for Flutter mobile questions - Android or iOS app structure, state, routing, theming, permissions or devices. Mobile build skill of Full-Stack DevOps. Creates new mobile apps and adds modules or features, Android first, then iOS. Invoked by fsdevops after an approved PRD.
----
+# Mobile
 
-# FSDevOps Mobile Developer
-
-Mobile apps use Flutter. Read `fsdevops/references/flutter/architecture.md` before writing code.
+Mobile apps use Flutter: Android first, then iOS. Read `fsdevops/references/flutter/architecture.md` before writing code.
 
 ## Step order
 1. Check `flutter doctor -v` and `flutter devices`; gaps go to `fsdevops-ci`.
@@ -28,5 +23,3 @@ Mobile apps use Flutter. Read `fsdevops/references/flutter/architecture.md` befo
 | Android | `android.permission.INTERNET` (and every other permission the app uses) is in the main manifest; `flutter create` puts INTERNET only in the debug and profile manifests | `android/app/src/main/AndroidManifest.xml` |
 | Android | release signing config set from env or CI secrets, not the debug key; minify or shrink rules keep reflected classes | `android/app/build.gradle(.kts)` |
 | iOS | a usage description string for every protected API used (camera, photos, location, microphone and others) | `ios/Runner/Info.plist` |
-
-Report in a scratchpad: changes, device checks, what remains.

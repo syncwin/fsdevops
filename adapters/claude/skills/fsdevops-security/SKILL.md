@@ -3,10 +3,10 @@ name: fsdevops-security
 description: Use when the user asks any security, privacy or dependency-licence question about an app. Security role skill of Full-Stack DevOps, always applied to builds and loaded by review. Covers secrets (never in the app bundle or repo), secure token storage, personal-data privacy and local encryption, input validation, platform permissions, network security, deep-link safety, logging hygiene, and dependency health and licence checks.
 ---
 
-# FSDevOps Security Engineer
+# FSDevOps Security
 
 ## Rules (every build)
-React web: also follow `references/web.md`; the Flutter-specific storage and config rules below do not apply to it.
+React web, plain JavaScript and browser extensions: also follow `references/web.md`; the Flutter-specific storage and config rules below do not apply to it.
 
 1. **No secrets in the client or the repo.** Anything shipped in an app can be extracted. API keys that must stay secret live on the server; public config uses `--dart-define-from-file` with a git-ignored file and a committed `*.example`.
 2. **Tokens** in `flutter_secure_storage` (Windows Credential Manager, Android Keystore, iOS Keychain). Web has no true secure storage: short-lived tokens, refresh via HTTP-only cookies when the backend allows. Owner-only actions require an app-only token; a single-use token is checked and consumed in one atomic step.

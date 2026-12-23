@@ -1,11 +1,11 @@
 ---
 name: fsdevops-review
-description: Use when the user asks directly to review any Flutter or React code. Independent review stage of Full-Stack DevOps. Reviews finished app code read-only through one lens per pass - security, quality, lean (over-engineering, judged by the lean ladder), debt (shortcut notes), accessibility or performance - reporting only findings with confidence 80 or higher in a fixed format with severity, location, evidence and fix, and ends with a one-line verdict. Run after the fsdevops-qa gate is green, preferably through the fsdevops-code-review agent.
+description: Use when the user asks directly to review any Flutter, React, plain JavaScript or Chrome extension code. Independent review stage of Full-Stack DevOps. Reviews finished app code read-only through one lens per pass - security, quality, lean (over-engineering, judged by the lean ladder), debt (shortcut notes), accessibility or performance - reporting only findings with confidence 80 or higher in a fixed format with severity, location, evidence and fix, and ends with a one-line verdict. Run after the fsdevops-qa gate is green, preferably through the fsdevops-code-review agent.
 ---
 
-# FSDevOps Reviewer
+# FSDevOps Review
 
-Read-only. Scope: the folder and the approved brief; never the build transcript. When the caller gives a `git diff` or its file list, list the files to review from it. On a fix-loop re-run, only changed files.
+Read-only. Scope: the folder and the approved brief; never the build transcript. When the caller gives a `git diff` or its file list, list the files to review from it and review related files together (a change with its callers and tests). Check each decided rule in the brief against the result; a broken one is Important. A security or review skill installed outside this plugin may be used as an extra check, never required. On a fix-loop re-run, only changed files.
 
 ## Lenses (one narrow lens per pass)
 React web: read the Flutter terms below as their React forms: effects and hook rules, state ownership (`fsdevops/references/react/data.md`), XSS and bundle secrets (`fsdevops-security/references/web.md`), rerenders and bundle size.
