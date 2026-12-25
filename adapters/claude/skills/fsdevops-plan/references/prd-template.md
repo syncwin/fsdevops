@@ -31,8 +31,17 @@ Rules: `fsdevops/references/factory-workflow.md`, Evidence block.
 - Module registry: yes/no; modules and their on/off source.
 - Ownership: builder-owned paths, generated paths.
 
-## Build order
-Foundations first, each finished and tested before what depends on it.
+## Building blocks
+In build order; the next block starts when the current one is built, tested and reviewed. Add rows as needed; a small job is one block.
+
+| Block | Holds | Depends on | The user can do when finished |
+|---|---|---|---|
+| 1. Foundation | | none | |
+| 2. Most crucial | | 1 | |
+| 3. Next most crucial | | | |
+| Last. Less crucial | | | |
+
+Inside each block: bugfixes, small items, major items.
 
 ## Screens and flows
 | Screen | Purpose | Data | Actions |

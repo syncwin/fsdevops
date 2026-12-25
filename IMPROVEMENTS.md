@@ -15,6 +15,7 @@ Format: date · idea · source
 - 2026-11-05 · AI+ contract adoption: when the plugin gets a contract.yaml, add evidence signals changelog_unreleased_updated, feature_docs_updated, feature_index_current, docs_gate_exit_code (rows of docs_gate.py) · User (docs standard)
 
 ## Done
+- 2026-12-26: building blocks, three groups per block, one order of work (bugs, half-built, new) - done in 0.11.0 - owner
 - 2026-12-23: build skills split by platform (web, desktop, mobile) with React + TypeScript web support - done in 0.9.0 - owner
 - 2026-12-23: ask about mockup options before UI work, with a Mockups evidence line - done in 0.8.1 - owner
 - 2026-11-05 · Security first (enterprise level): secure-by-default baseline, threat model in each brief, secret scanning, supply-chain pinning/audit, signed releases, security findings block release · done in 0.3.2 (PR sec/baseline) · User

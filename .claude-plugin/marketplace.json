@@ -12,7 +12,7 @@
       "name": "fsdevops",
       "displayName": "Full-Stack DevOps",
       "source": "./adapters/claude",
-      "version": "0.10.0",
+      "version": "0.11.0",
       "description": "Build, update, test, review and release apps with a mechanical QA gate and an independent reviewer. Flutter first: Windows desktop, then Android, iOS and web; plus React + TypeScript web apps, Chrome extensions and existing plain JavaScript web apps.",
       "author": {
         "name": "@wasimness",

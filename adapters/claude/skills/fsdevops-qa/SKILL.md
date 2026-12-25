@@ -12,7 +12,7 @@ Follow the recipe `references/qa_gate.md` (inputs: dir, target `windows|apk|appb
 
 **Reporting:** every step is PASS, FAIL or NOT RUN, with tool versions. NOT RUN (no SDK, no Visual Studio, iOS on Windows) is never a pass and never "clean"; name the command that would run it.
 
-**React web:** follow the web section of `references/qa_gate.md` instead of the Flutter commands above and in sections 3b and 4: screenshots and real clicks at desktop and 360 px; before release, gate and docs gate green, version bumped, `bun audit`, secret scan of the repo and `dist/`, release settings in `fsdevops-release/references/targets.md`.
+**React web:** follow the web section of `references/qa_gate.md` instead of the Flutter commands above and in sections 3b and 4: screenshots and real clicks at desktop, 360 px and a low window (844x390); before release, gate and docs gate green, version bumped, `bun audit`, secret scan of the repo and `dist/`, release settings in `fsdevops-release/references/targets.md`.
 
 **Plain JavaScript and extensions:** the "JavaScript gate" and "Extension checks" sections of `references/qa_gate.md`.
 
@@ -23,7 +23,7 @@ Follow the recipe `references/docs_gate.md` (inputs: dir, optional base ref, sta
 Compare the diff with the approved brief. Files, packages, permissions or dependencies the plan did not ask for are scope creep. Count lines added versus removed. List every `SHORTCUT(fsdevops)` marker (`fsdevops/references/lean-coding.md`).
 
 ## 3. Scenarios
-Turn each "Done when" and parity item into a check: an automated test where possible, otherwise numbered manual steps on the current target with expected results. Desktop: keyboard-only pass, window resize to the minimum width, 200% text scale.
+Turn each "Done when" and parity item into a check: an automated test where possible, otherwise numbered manual steps on the current target with expected results. Desktop: keyboard-only pass, window resize to the minimum width, a low window (844x390, a phone held sideways), 200% text scale.
 
 Regression check: approved behaviours still work before release; a change to an approved feature the request does not name is FAIL.
 
