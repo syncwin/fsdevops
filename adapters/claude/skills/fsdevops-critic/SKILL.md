@@ -11,7 +11,7 @@ Position in the lifecycle: after the build (and the `fsdevops-qa` gate), before 
 
 ## Step 1: Standard and evidence
 - Standard: the UI block of the approved brief (audience, devices, decisions per screen, the one write, states, a11y target), and the chosen mockup option in its `Mockups` line: compare the result with it. No brief: say so and judge against `references/ux-rubric.md` only.
-- Evidence sources, best first: screenshots from `fsdevops-design/references/visual-qa.md` (path, viewport, scheme, scale), a running app, then code (`path:line`). A code-only critique says so in the verdict.
+- Evidence sources, best first: screenshots from `fsdevops-design/references/visual-qa.md` (path, viewport, scheme, scale; small, wide, low and large-text sizes), a running app, then code (`path:line`). A code-only critique says so in the verdict.
 - Scope: the folder and brief you were given, never the build transcript. On a fix-loop re-run, only changed screens.
 
 ## Step 2: Lenses

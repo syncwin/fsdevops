@@ -9,7 +9,7 @@
 - **Rollback:** how to undo (revert commit, migration down step).
 - **Domains touched:**
 - **Done when:** gate green, scenarios pass, reviewer clean.
-- **Build order:** foundations first.
+- **Block and build order:** the PRD block this belongs to (or "one block"); foundations first.
 
 ## Evidence
 Rules: `fsdevops/references/factory-workflow.md`, Evidence block.

@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.11.0] - 2026-12-26
+
+### Added
+- Building blocks: a new app's PRD is split into blocks in build order, each with bugfixes, small items and major items; without that table the PRD is not ready for approval. A small job is one block.
+- UI checks include a low window (a phone held sideways).
+
+### Changed
+- One order of work: known bugs, half-built items, new items of the current block; an item starts only when it can be finished in the time left.
+- Dependent work waits until its foundation is built, tested and reviewed (was: released).
+- Mockup options come with a recommendation, and a mix is allowed.
+
 ## [0.10.0] - 2026-12-24
 
 ### Added
